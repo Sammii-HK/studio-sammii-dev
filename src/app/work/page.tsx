@@ -12,7 +12,7 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <>
-      <Section>
+      <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold tracking-tight mb-6 dark:text-white">
@@ -26,7 +26,7 @@ export default function WorkPage() {
         </Container>
       </Section>
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseStudies.map((study) => (

@@ -13,7 +13,7 @@ export const metadata = {
 export default function DecoderPage() {
   return (
     <>
-      <Section className="pb-8 md:pb-10">
+      <Section className="wash border-b border-[var(--line)] pb-8 md:pb-10">
         <Container>
           <div className="max-w-3xl">
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-4">
@@ -32,7 +32,7 @@ export default function DecoderPage() {
         </Container>
       </Section>
 
-      <Section className="pt-0 md:pt-0">
+      <Section>
         <Container>
           <div className="max-w-4xl">
             <RejectionDecoder entries={rejections} />

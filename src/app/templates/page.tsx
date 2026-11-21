@@ -1,4 +1,5 @@
 import Container from "@/components/Container";
+import { ArrowRight } from "lucide-react";
 import Section from "@/components/Section";
 import TemplateCard from "@/components/TemplateCard";
 import { fetchTemplates } from "@/lib/templates";
@@ -27,9 +28,10 @@ export default async function TemplatesPage() {
               </p>
               <a 
                 href="/contact" 
-                className="inline-block text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors"
               >
-                Get notified when available →
+                Get notified when available
+                <ArrowRight aria-hidden="true" size={15} />
               </a>
             </div>
           </Container>

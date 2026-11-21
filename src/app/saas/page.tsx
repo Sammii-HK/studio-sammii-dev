@@ -18,9 +18,6 @@ export default async function SAASPage() {
     saasProductNames.includes(repo.name)
   );
   
-  // Debug: Check which SAAS products are missing
-  const repoNames = allRepos.map(r => r.name);
-  const missingRepos = saasProductNames.filter(name => !repoNames.includes(name));
 
   return (
     <>
@@ -42,13 +39,6 @@ export default async function SAASPage() {
       {/* Products Grid */}
       <Section>
         <Container>
-          {missingRepos.length > 0 && (
-            <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg text-sm text-yellow-800 dark:text-yellow-300">
-              <p className="font-medium mb-1">Note: Some repositories not found:</p>
-              <p className="text-yellow-700 dark:text-yellow-400">{missingRepos.join(", ")}</p>
-              <p className="text-yellow-600 dark:text-yellow-500 mt-2">They may be private, renamed, or not yet created.</p>
-            </div>
-          )}
           {saasRepos.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {saasRepos.map((repo, index) => (

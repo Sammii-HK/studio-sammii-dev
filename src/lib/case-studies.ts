@@ -25,6 +25,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Design and engineering",
     status: "Live, open source (MIT)",
     stack: ["React", "TypeScript", "requestAnimationFrame", "Zero dependencies"],
+    icon: "/images/apps/prism.png",
     featured: true,
     links: [
       { label: "prism.sammii.dev", href: "https://prism.sammii.dev" },

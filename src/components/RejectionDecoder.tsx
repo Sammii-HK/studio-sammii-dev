@@ -24,7 +24,7 @@ function matches(entry: RejectionEntry, query: string) {
 }
 
 // Lets people paste Apple's header line, e.g. "Guideline 3.1.2 - Business - Payments - Subscriptions"
-const IGNORED_WORDS = new Set(["guideline", "guidelines", "-", "–", "—", "the", "and", "of"]);
+const IGNORED_WORDS = new Set(["guideline", "guidelines", "-", "–", "—", "the", "and", "of"]); // lint-allow em-dash: dashes typed in a search are ignored
 
 export default function RejectionDecoder({ entries }: { entries: RejectionEntry[] }) {
   const [query, setQuery] = useState("");

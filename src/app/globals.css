@@ -1,20 +1,56 @@
 @import "tailwindcss";
 
+/* Studio Sammii: sammii.dev's sibling. Neutral paper and ink, Jost headings over Inter, and Prism's pastel
+   light (lavender, rose, mint) as the only colour. Light first; dark follows the system or the toggle. */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --paper: #fafafa;
+  --raised: #ffffff;
+  --line: #e9e9ee;
+  --line-strong: #d7d7df;
+  --muted: #5c5c66;
+  --dim: #8a8a94;
+  --lavender: #c9cdff;
+  --rose: #ffc9d9;
+  --mint: #c8f0dc;
+  --ink-accent: #4b45d6;
+  --wash-strength: 1;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: #0a0a0a;
+    --background: #09090b;
     --foreground: #ededed;
+    --paper: #0d0d10;
+    --raised: #121216;
+    --line: #232329;
+    --line-strong: #34343c;
+    --muted: #a1a1aa;
+    --dim: #75757f;
+    --ink-accent: #b8b5ff;
+    --lavender: #3a3896;
+    --rose: #6e2c52;
+    --mint: #1d5c4a;
+    --wash-strength: 0.7;
   }
 }
 
 :root.dark {
-  --background: #0a0a0a;
+  --background: #09090b;
   --foreground: #ededed;
+  --paper: #0d0d10;
+  --raised: #121216;
+  --line: #232329;
+  --line-strong: #34343c;
+  --muted: #a1a1aa;
+  --dim: #75757f;
+  --ink-accent: #b8b5ff;
+  --lavender: #3a3896;
+  --rose: #6e2c52;
+  --mint: #1d5c4a;
+  --wash-strength: 0.7;
 }
 
 :root.light {
@@ -25,12 +61,27 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-ink-accent: var(--ink-accent);
+  --font-display: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer base {
+  /* var(--font-jost) is set on <body> by next/font, so read it here rather than through the root token. */
+  h1,
+  h2 {
+    font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
 html {
@@ -50,4 +101,153 @@ html {
 .dark ::selection {
   background-color: #fff;
   color: #000;
+}
+
+/* The pastel wash behind the hero and the closing band: three soft lights that drift slowly. */
+.wash {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.wash::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  opacity: var(--wash-strength);
+  background:
+    radial-gradient(38% 46% at 78% 18%, var(--lavender), transparent 70%),
+    radial-gradient(34% 42% at 12% 78%, var(--rose), transparent 70%),
+    radial-gradient(30% 38% at 52% 108%, var(--mint), transparent 70%);
+  filter: blur(40px);
+  animation: wash-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes wash-drift {
+  to {
+    transform: translate3d(-4%, 3%, 0) rotate(4deg) scale(1.06);
+  }
+}
+
+/* The small uppercase label over a heading, as on sammii.dev. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Pastel ink for the one phrase in a heading that matters. */
+.ink-gradient {
+  background: linear-gradient(100deg, #7a6cf0 0%, #d96ca2 55%, #3fa98a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .ink-gradient {
+  background-image: linear-gradient(100deg, #b8b5ff 0%, #ffb3cf 55%, #9ee6c4 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .ink-gradient {
+    background-image: linear-gradient(100deg, #b8b5ff 0%, #ffb3cf 55%, #9ee6c4 100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+}
+
+.rise {
+  animation: rise 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Scroll: sections fade up into place as they arrive (components/ScrollReveal.tsx). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 800ms var(--ease-out),
+      transform 900ms var(--ease-out),
+      filter 800ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+}
+
+/* A reading-progress line under the header and a timeline that draws itself, both driven by scroll. */
+.scroll-progress {
+  display: none;
+}
+
+.timeline-fill {
+  transform: scaleX(1);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 2px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--lavender), var(--rose), var(--mint));
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .timeline-fill {
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    opacity: 0.3;
+    transform: translateY(60px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         token: process.env.PUSHOVER_API_TOKEN,
         user: process.env.PUSHOVER_USER_KEY,
-        title: `💸 Deposit received — £${amount}`,
+        title: `💸 Deposit received: £${amount}`,
         message: `From: ${name} (${email})\n\n${projectDescription ?? "No description"}`,
         priority: 1,
       }),

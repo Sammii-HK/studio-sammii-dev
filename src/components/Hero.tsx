@@ -1,31 +1,99 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { MapPin, PoundSterling, Clock } from "lucide-react";
 import Container from "./Container";
 import Button from "./Button";
+import { SpotlightCard } from "@/prism/primitives/spotlight-card";
+import { PulseDot } from "@/prism/components/pulse-dot";
 import { siteContent } from "@/lib/content";
+import { caseStudies } from "@/lib/case-studies";
 
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
+
+/**
+ * The hero: who, what and how to start on the left; on the right, a live availability card with the terms a
+ * hiring manager scans for first, and the apps shipped so far. Sits on the same pastel wash as sammii.dev.
+ */
 export default function Hero() {
-  const { hero } = siteContent;
+  const { hero, availability, contact } = siteContent;
+  const shipped = caseStudies.filter((s) => s.icon);
+  // The last word of the title carries the pastel ink.
+  const cut = hero.title.lastIndexOf(" ");
+  const lead = hero.title.slice(0, cut);
+  const last = hero.title.slice(cut + 1);
 
   return (
-    <section className="border-b border-neutral-100 dark:border-neutral-800">
+    <section className="wash border-b border-[var(--line)]">
       <Container>
-        <div className="py-20 md:py-28">
-          <p className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-neutral-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            {hero.eyebrow}
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight md:text-6xl leading-tight dark:text-white max-w-4xl">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            {hero.subhead}
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Button href={hero.primaryCTA.href} variant="primary">
-              {hero.primaryCTA.text}
-            </Button>
-            <Button href={hero.secondaryCTA.href} variant="ghost">
-              {hero.secondaryCTA.text}
-            </Button>
+        <div className="hero-drift grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.35fr_1fr]">
+          <div>
+            <p className="rise eyebrow mb-6" style={rise(0)}>
+              {hero.eyebrow}
+            </p>
+            <h1
+              className="rise text-[clamp(2.6rem,5.6vw,4.4rem)] font-semibold leading-[1.04] text-black dark:text-white"
+              style={rise(1)}
+            >
+              {lead} <span className="ink-gradient">{last}</span>.
+            </h1>
+            <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-muted" style={rise(2)}>
+              {hero.subhead}
+            </p>
+            <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={rise(3)}>
+              <Button href={hero.primaryCTA.href} variant="primary" icon="arrow">
+                {hero.primaryCTA.text}
+              </Button>
+              <Button href={hero.secondaryCTA.href} variant="ghost">
+                {hero.secondaryCTA.text}
+              </Button>
+            </div>
+          </div>
+
+          <div className="rise" style={rise(3)}>
+            <SpotlightCard className="rounded-2xl !border-[var(--line)] bg-raised/80 p-6 shadow-[0_30px_80px_-40px_rgba(75,69,214,0.35)] backdrop-blur-xl sm:p-7">
+              <div className="flex items-center gap-3">
+                <PulseDot size={9} colour="#22c55e" />
+                <h2 className="font-sans text-sm font-semibold tracking-normal text-black dark:text-white">
+                  Available for contract now
+                </h2>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{availability.line}</p>
+              <dl className="mt-5 grid gap-3 border-t border-[var(--line)] pt-5 text-sm">
+                <div className="flex items-start gap-3">
+                  <dt className="sr-only">Day rate</dt>
+                  <PoundSterling aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
+                  <dd className="text-neutral-800 dark:text-neutral-200">{availability.rate}</dd>
+                </div>
+                <div className="flex items-start gap-3">
+                  <dt className="sr-only">Location</dt>
+                  <MapPin aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
+                  <dd className="text-neutral-800 dark:text-neutral-200">London. Hybrid, remote or on-site.</dd>
+                </div>
+                <div className="flex items-start gap-3">
+                  <dt className="sr-only">Response time</dt>
+                  <Clock aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
+                  <dd className="text-neutral-800 dark:text-neutral-200">Replies within one working day.</dd>
+                </div>
+              </dl>
+              <div className="mt-5 border-t border-[var(--line)] pt-5">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-dim">Shipped and live</p>
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Products shipped">
+                  {shipped.map((s) => (
+                    <li key={s.slug}>
+                      <a href={`/work/${s.slug}`} title={s.title} className="block rounded-[11px] transition-transform duration-200 hover:-translate-y-0.5">
+                        <Image src={s.icon!} alt={s.title} width={40} height={40} className="h-10 w-10 rounded-[11px] border border-[var(--line)]" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-5 inline-flex text-sm font-medium text-black underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current dark:text-white"
+              >
+                {contact.email}
+              </a>
+            </SpotlightCard>
           </div>
         </div>
       </Container>

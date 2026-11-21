@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
@@ -27,7 +28,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <Section>
+      <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-4">
@@ -72,9 +73,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-black dark:text-white underline underline-offset-4 hover:no-underline"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-black dark:text-white underline underline-offset-4 hover:no-underline"
                   >
-                    {link.label} ↗
+                    {link.label}
+                    <ArrowUpRight aria-hidden="true" size={14} />
                   </a>
                 ))}
               </div>

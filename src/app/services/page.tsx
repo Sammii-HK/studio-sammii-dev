@@ -15,7 +15,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Section>
+      <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold tracking-tight mb-6 dark:text-white">

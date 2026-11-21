@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -19,7 +20,7 @@ export default function AppReviewRescuePage() {
 
   return (
     <>
-      <Section className="border-b border-neutral-100 dark:border-neutral-800">
+      <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">
             <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400 mb-4">For indie developers and small studios</p>
@@ -94,8 +95,9 @@ export default function AppReviewRescuePage() {
                   </div>
                   <h3 className="font-semibold text-black dark:text-white mb-2">{entry.title}</h3>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-3">{entry.realCase?.summary}</p>
-                  <span className="text-sm text-neutral-500 dark:text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors">
-                    See the fix checklist →
+                  <span className="inline-flex items-center gap-1.5 text-sm text-neutral-500 dark:text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors">
+                    See the fix checklist
+                    <ArrowRight aria-hidden="true" size={15} />
                   </span>
                 </Link>
               ))}
