@@ -17,7 +17,7 @@ const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 export default function Hero() {
   const { hero, availability, contact } = siteContent;
   const shipped = caseStudies.filter((s) => s.icon);
-  // The last word of the title carries the pastel ink.
+  // The last word of the title carries the accent ink.
   const cut = hero.title.lastIndexOf(" ");
   const lead = hero.title.slice(0, cut);
   const last = hero.title.slice(cut + 1);
@@ -34,7 +34,7 @@ export default function Hero() {
               className="rise text-[clamp(2.6rem,5.6vw,4.4rem)] font-semibold leading-[1.04] text-black dark:text-white"
               style={rise(1)}
             >
-              {lead} <span className="ink-gradient">{last}</span>.
+              {lead} <span className="ink-accent">{last}</span>.
             </h1>
             <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-muted" style={rise(2)}>
               {hero.subhead}

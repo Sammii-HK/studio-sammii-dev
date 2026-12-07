@@ -4,6 +4,7 @@ import Container from "./Container";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Websites", href: "/websites" },
   { name: "Work", href: "/work" },
   { name: "App Review Rescue", href: "/app-review-rescue" },
   { name: "Rejection Decoder", href: "/app-review-rescue/decoder" },

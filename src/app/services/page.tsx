@@ -74,6 +74,19 @@ export default function ServicesPage() {
         </Section>
       ))}
 
+      <Section className="border-t border-[var(--line)] bg-paper">
+        <Container>
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-semibold mb-4 dark:text-white">Websites for small businesses</h2>
+            <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-6">
+              A one page refresh, a booking or shop fix, or a small site rebuild, each with a fixed scope and a price
+              range.
+            </p>
+            <Button href="/websites" variant="ghost" icon="arrow">See the packages</Button>
+          </div>
+        </Container>
+      </Section>
+
       <Section>
         <Container>
           <div className="text-center max-w-2xl mx-auto">

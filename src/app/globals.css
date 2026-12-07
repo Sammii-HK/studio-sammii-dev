@@ -139,22 +139,10 @@ html {
   color: var(--muted);
 }
 
-/* Pastel ink for the one phrase in a heading that matters. */
-.ink-gradient {
-  background: linear-gradient(100deg, #7a6cf0 0%, #d96ca2 55%, #3fa98a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dark .ink-gradient {
-  background-image: linear-gradient(100deg, #b8b5ff 0%, #ffb3cf 55%, #9ee6c4 100%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .ink-gradient {
-    background-image: linear-gradient(100deg, #b8b5ff 0%, #ffb3cf 55%, #9ee6c4 100%);
-  }
+/* The one phrase in a heading that matters: solid accent ink. A gradient clipped to the text cut the descender off
+   words like "ship" (the clip stops at the line box) and read as decoration, not as a senior engineer's site. */
+.ink-accent {
+  color: var(--ink-accent);
 }
 
 @keyframes rise {
@@ -203,7 +191,7 @@ html {
       inset: auto 0 -1px 0;
       height: 2px;
       transform-origin: 0 50%;
-      background: linear-gradient(90deg, var(--lavender), var(--rose), var(--mint));
+      background: var(--ink-accent);
       animation: grow-x linear both;
       animation-timeline: scroll(root);
     }

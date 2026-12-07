@@ -93,7 +93,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div aria-hidden="true" className="absolute top-[18px] right-0 left-0 hidden h-px bg-[var(--line)] lg:block">
-              <div className="timeline-fill h-full bg-[linear-gradient(90deg,#9b93ff,#ff9cc0,#7fd8b0)]" />
+              <div className="timeline-fill h-full bg-ink-accent" />
             </div>
             <ol className="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
               {process.map((step, index) => (

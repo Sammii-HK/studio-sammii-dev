@@ -13,6 +13,7 @@ const ENABLE_TEMPLATES_STORE = process.env.NEXT_PUBLIC_ENABLE_TEMPLATES_STORE ==
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Websites", href: "/websites" },
   { name: "Work", href: "/work" },
   { name: "App Review Rescue", href: "/app-review-rescue" },
   ...(ENABLE_TEMPLATES_STORE ? [{ name: "Templates", href: "/templates" }] : []),

@@ -25,7 +25,7 @@ export default function CaseStudyCard({ study, index = 0 }: { study: CaseStudy; 
           ) : (
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-[linear-gradient(135deg,var(--lavender),var(--rose)_55%,var(--mint))] text-neutral-900"
+              className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-paper text-ink-accent"
             >
               <Workflow size={22} strokeWidth={2} />
             </span>
