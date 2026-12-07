@@ -16,8 +16,8 @@ export const leadProduct: WebProduct & { note: string } = {
   title: "Saer",
   kind: "Design systems for people and coding agents",
   oneLiner:
-    "Build a design system in the browser, try it on a design canvas, then check the code against it so coding agents stop inventing values.",
-  note: "Create and the Design demo run in your browser. The demo edits a bundled checkout. The command line scanner is in private beta for macOS on Apple Silicon.",
+    "Read the design system in your code or create one, design with it on a canvas, give it to coding agents over MCP, and guard every pull request against drift.",
+  note: "Create and the Design demo run in your browser, and the demo edits a bundled checkout. The scanner, component library, agent tools and Guard are in private beta for macOS on Apple Silicon.",
   image: "/images/web/saer.webp",
   imageAlt: "Saer Design showing a checkout screen at three linked viewport widths, with layers on the left",
   links: [
