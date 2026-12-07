@@ -19,50 +19,41 @@ const social = [
   { name: "sammii.dev", href: "https://sammii.dev" },
 ];
 
+const linkClass =
+  "text-sm text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors";
+
 export default function Footer() {
   return (
     <footer className="border-t border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
       <Container>
-        <div className="py-12">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-              <Link href="/" className="text-lg font-semibold text-black dark:text-white">
-                Studio Sammii
-              </Link>
-            </div>
-
-            <nav className="flex flex-wrap gap-x-6 gap-y-3">
+        <div className="py-10 space-y-6">
+          {/* Line 1: brand and site links */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Link href="/" className="text-lg font-semibold text-black dark:text-white">
+              Studio Sammii
+            </Link>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2">
               {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
-                >
+                <Link key={item.name} href={item.href} className={linkClass}>
                   {item.name}
                 </Link>
               ))}
             </nav>
+          </div>
 
-            <div className="flex gap-6">
+          {/* Line 2: copyright, elsewhere, privacy */}
+          <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm text-neutral-500 dark:text-neutral-400">
+            <p>&copy; {new Date().getFullYear()} Studio Sammii. Sammii Kellow, London.</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
               {social.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
-                >
+                <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   {item.name}
                 </a>
               ))}
+              <Link href="/privacy" className={linkClass}>
+                Privacy Policy
+              </Link>
             </div>
-          </div>
-
-          <div className="mt-8 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-center md:justify-between text-sm text-neutral-500 dark:text-neutral-400">
-            <p>&copy; {new Date().getFullYear()} Studio Sammii. Sammii Kellow, London.</p>
-            <Link href="/privacy" className="mt-2 md:mt-0 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
-              Privacy Policy
-            </Link>
           </div>
         </div>
       </Container>
