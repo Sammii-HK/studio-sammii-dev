@@ -2,11 +2,12 @@ import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import CaseStudyCard from "@/components/CaseStudyCard";
+import WebProducts from "@/components/WebProducts";
 import { caseStudies } from "@/lib/case-studies";
 
 export const metadata = {
   title: "Work | Studio Sammii",
-  description: "Case studies: shipped iOS apps, the Prism component library, a Next.js PWA and an automated operations stack, designed and built by Sammii Kellow.",
+  description: "Live web products and case studies: Saer, Lunary, Prism, shipped iOS apps and an automated operations stack, designed and built by Sammii Kellow.",
 };
 
 export default function WorkPage() {
@@ -19,15 +20,23 @@ export default function WorkPage() {
               Selected work
             </h1>
             <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Everything here I designed, built and shipped myself. Each case study covers the problem, what I did and
-              what it shows about how I&apos;d work on your team.
+              Everything here I designed and built myself. Open the live web products, or read a case study for the
+              problem, what I did and what it shows about how I&apos;d work on your team.
             </p>
           </div>
         </Container>
       </Section>
 
-      <Section>
+      <Section reveal={false}>
         <Container>
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Live on the web</h2>
+          <WebProducts />
+        </Container>
+      </Section>
+
+      <Section reveal={false} className="border-t border-[var(--line)]">
+        <Container>
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Case studies</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseStudies.map((study) => (
               <CaseStudyCard key={study.slug} study={study} />

@@ -7,6 +7,7 @@ import Section from "@/components/Section";
 import ServiceCard from "@/components/ServiceCard";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import Button from "@/components/Button";
+import WebProducts from "@/components/WebProducts";
 import { AnimatedBorder } from "@/prism/components/animated-border";
 import { siteContent } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
@@ -17,11 +18,13 @@ export const metadata = {
 };
 
 const TRUST_ICONS = [CalendarCheck, MapPin, FileText];
+const APPS_AND_SYSTEMS = ["iprep", "strata", "crystal-index", "ceres", "postready", "content-ops-fleet"];
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Home() {
   const { intro, services, process, trust, cta, contact } = siteContent;
-  const featured = caseStudies.filter((study) => study.featured);
+  // The web products have their own section above, so this row is the apps and the system behind them.
+  const featured = APPS_AND_SYSTEMS.map((slug) => caseStudies.find((study) => study.slug === slug)!);
 
   return (
     <>
@@ -39,14 +42,27 @@ export default function Home() {
         </Container>
       </Section>
 
+      <Section reveal={false} className="pt-0 md:pt-0">
+        <Container>
+          <div data-reveal className="mb-12">
+            <p className="eyebrow mb-3">Live on the web</p>
+            <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Products you can open.</h2>
+            <p className="max-w-2xl text-lg text-muted">
+              Design tools, components and web apps I&apos;ve designed and built, each running in the browser.
+            </p>
+          </div>
+          <WebProducts />
+        </Container>
+      </Section>
+
       <Section reveal={false} className="border-y border-[var(--line)] bg-paper">
         <Container>
           <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow mb-3">Selected work</p>
+              <p className="eyebrow mb-3">iOS and systems</p>
               <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Built, shipped, maintained.</h2>
               <p className="max-w-2xl text-lg text-muted">
-                Products I&apos;ve designed, built and shipped myself, from App Store apps to the systems that run them.
+                iPhone apps taken through App Store review, and the system that runs behind my products.
               </p>
             </div>
             <Link
@@ -62,25 +78,6 @@ export default function Home() {
             {featured.map((study, i) => (
               <CaseStudyCard key={study.slug} study={study} index={i % 3} />
             ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="pb-0 md:pb-0">
-        <Container>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow mb-3">Design</p>
-              <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Work you can play with.</h2>
-              <p className="max-w-2xl text-lg text-muted">
-                Coded art, components and interactions, live in the browser, with the code to copy.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <Button href="https://design.sammii.dev" variant="secondary" icon="external">
-                design.sammii.dev
-              </Button>
-            </div>
           </div>
         </Container>
       </Section>

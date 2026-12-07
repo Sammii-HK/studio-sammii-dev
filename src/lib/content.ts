@@ -9,7 +9,7 @@ export const siteContent = {
   hero: {
     eyebrow: "Contract design and product engineering · London",
     title: "Senior design and product engineer for teams that need to ship",
-    subhead: "I design and build product UI, design systems and front-ends in React, Next.js and SwiftUI. I've taken my own iOS apps from idea to App Store, and I run the systems that market them.",
+    subhead: "I design and build product UI, design systems and front-ends in React, Next.js and SwiftUI. I've launched my own web products and iOS apps, and I run the systems that market them.",
     primaryCTA: {
       text: "Start a conversation",
       href: "/contact?topic=contract"
@@ -26,7 +26,7 @@ export const siteContent = {
   },
 
   intro: {
-    text: "I'm Sammii, a design engineer based in London. I work in the space between design and code: turning product thinking into interfaces, components and systems that hold up in production. Recently that has meant shipping four iOS apps through App Store review, building Prism, a zero-dependency component library, and running Lunary, a Next.js PWA, with an automated content and operations stack on a Mac mini behind it."
+    text: "I'm Sammii, a design engineer based in London. I work between design and code, turning product thinking into interfaces and systems that hold up in production. Recently that has meant Saer for design systems, Prism for components, Lunary on the web and five iOS apps through App Store review."
   },
 
   services: [
@@ -164,7 +164,7 @@ export const siteContent = {
 
   about: {
     title: "About",
-    story: "I'm Sammii Kellow, a senior design engineer based in London.\n\nI've spent my career between product, design and front-end engineering. I like the part of the work where a good idea either survives contact with real code and real users, or doesn't, and I like making sure it does.\n\nOver the last year I've built and shipped my own products end to end: iOS apps in SwiftUI, a Next.js PWA, a component library, and an automated content and operations stack that runs on a Mac mini. That work means I can pick up a codebase quickly, talk to designers and engineers in their own language, and care about the details that make a product feel finished.\n\nI'm taking contract roles now and I'm open to permanent ones.",
+    story: "I'm Sammii Kellow, a senior design engineer based in London.\n\nI've spent my career between product, design and front-end engineering. I like the part of the work where a good idea either survives contact with real code and real users, or doesn't, and I like making sure it does.\n\nOver the last year I've built and shipped my own products end to end: iOS apps in SwiftUI, a Next.js PWA, design system tools, a component library, and an automated content and operations stack that runs on a Mac mini. That work means I can pick up a codebase quickly, talk to designers and engineers in their own language, and care about the details that make a product feel finished.\n\nI'm taking contract roles now and I'm open to permanent ones.",
     principles: [
       "Clarity first",
       "Accessibility always",

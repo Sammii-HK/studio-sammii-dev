@@ -34,7 +34,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Most motion-heavy component libraries pull in an animation framework and a styling runtime. I wanted interaction and motion that feel physical, components a team can drop in without adding dependencies, and documentation that shows each piece working.",
     whatIDid: [
-      "Designed and built 22 components and 5 experimental playgrounds, all reacting to the cursor",
+      "Designed and built 31 components and an Interaction Lab, all reacting to the cursor",
       "Wrote the spring physics by hand on requestAnimationFrame instead of using a motion library",
       "Kept the runtime dependency count at zero and published it under MIT",
       "Built a live documentation site where every component can be tried in place",

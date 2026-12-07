@@ -16,7 +16,7 @@ const rise = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 export default function Hero() {
   const { hero, availability, contact } = siteContent;
-  const shipped = caseStudies.filter((s) => s.icon);
+  const shipped = caseStudies.filter((s) => s.icon && s.status.startsWith("Live"));
   // The last word of the title carries the accent ink.
   const cut = hero.title.lastIndexOf(" ");
   const lead = hero.title.slice(0, cut);
