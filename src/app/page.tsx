@@ -66,6 +66,25 @@ export default function Home() {
         </Container>
       </Section>
 
+      <Section className="pb-0 md:pb-0">
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow mb-3">Design</p>
+              <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Work you can play with.</h2>
+              <p className="max-w-2xl text-lg text-muted">
+                Coded art, components and interactions, live in the browser, with the code to copy.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <Button href="https://design.sammii.dev" variant="secondary" icon="external">
+                design.sammii.dev
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       <Section reveal={false}>
         <Container>
           <div data-reveal className="mb-12">

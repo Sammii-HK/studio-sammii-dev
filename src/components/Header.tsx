@@ -15,6 +15,7 @@ const navigation = [
   { name: "Services", href: "/services" },
   { name: "Websites", href: "/websites" },
   { name: "Work", href: "/work" },
+  { name: "Design", href: "https://design.sammii.dev" },
   { name: "App Review Rescue", href: "/app-review-rescue" },
   ...(ENABLE_TEMPLATES_STORE ? [{ name: "Templates", href: "/templates" }] : []),
   { name: "About", href: "/about" },
