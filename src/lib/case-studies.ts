@@ -1,3 +1,5 @@
+import { mediaFor } from "./project-media";
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -25,17 +27,15 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "saer",
+    ...mediaFor("saer"),
     title: "Saer",
     kind: "Design systems for people and coding agents",
     oneLiner:
       "Reads the design system out of your code, gives it to coding agents over MCP, lets you design against it on a canvas, and guards pull requests against drift.",
     role: "Founder: product, design and engineering",
     status: "Create and the Design demo are live; the developer tooling is in private beta",
-    icon: "/images/apps/saer.png",
     stack: ["Python", "MCP", "CSS analysis"],
     featured: false,
-    image: "/images/web/saer.webp",
-    imageAlt: "Saer Design showing a checkout screen at three linked viewport widths, with layers on the left",
     links: [
       { label: "saer.app", href: "https://saer.app" },
       { label: "Try the Design demo", href: "https://design.saer.app" }
@@ -67,16 +67,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "prism",
+    ...mediaFor("prism"),
     title: "Prism",
     kind: "React component library",
     oneLiner: "A cursor-reactive React component library with hand-written spring physics and zero runtime dependencies.",
     role: "Design and engineering",
     status: "Live, MIT licensed",
     stack: ["React", "TypeScript", "requestAnimationFrame", "Zero dependencies"],
-    icon: "/images/apps/prism.png",
     featured: true,
-    image: "/images/web/prism.webp",
-    imageAlt: "Prism's home page with a working notification settings panel",
     ownership: "Design and engineering, all of it: the components, the motion, the documentation site and the release pipeline.",
     decision: {
       title: "Write the physics, keep the dependencies at zero",
@@ -107,16 +105,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "lunary",
+    ...mediaFor("lunary"),
     title: "Lunary",
     kind: "Next.js PWA",
     oneLiner: "An astrology and journaling web app with real astronomical calculation, subscriptions and a large content library.",
     role: "Founder, design and full-stack engineering",
     status: "Live with paying subscribers",
     stack: ["Next.js", "TypeScript", "Prisma", "Postgres", "Stripe", "astronomy-engine"],
-    icon: "/images/apps/lunary.png",
     featured: true,
-    image: "/images/web/lunary.webp",
-    imageAlt: "Lunary's birth chart page with a chart wheel",
     ownership:
       "I own all of it as a solo founder: product, design, engineering, billing, content and customer support.",
     decision: {
@@ -148,13 +144,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "iprep",
+    ...mediaFor("iprep"),
     title: "iPrep",
     kind: "iOS app",
     oneLiner: "A voice interview coach for iPhone: answer out loud, get a scored breakdown, and practise what you're weakest at.",
     role: "Design and iOS engineering",
     status: "Live on the App Store",
     stack: ["SwiftUI", "SwiftData", "Apple Speech", "Foundation Models", "StoreKit", "RevenueCat"],
-    icon: "/images/apps/iprep.png",
     featured: true,
     links: [{ label: "App Store", href: "https://apps.apple.com/us/app/iprep-ai-interview-coach/id6761015568" }],
     problem:
@@ -174,13 +170,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "strata",
+    ...mediaFor("strata"),
     title: "Strata",
     kind: "iOS app",
     oneLiner: "An interactive map of the cosmos and recorded history, built to make huge differences in scale something you can see.",
     role: "Design and engineering",
     status: "Live on the App Store",
     stack: ["Expo", "React Native", "Skia", "RevenueCat", "WidgetKit"],
-    icon: "/images/apps/strata.png",
     featured: true,
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/strata-scale-of-everything/id6786454233" },
@@ -203,13 +199,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "postready",
+    ...mediaFor("postready"),
     title: "PostReady",
     kind: "iOS app",
     oneLiner: "A teleprompter and recording app that turns one take into a captioned, cut and retouched short video on the phone.",
     role: "Design and iOS engineering",
     status: "Submitted to the App Store",
     stack: ["SwiftUI", "Metal", "Vision", "MediaPipe", "WhisperKit", "RevenueCat"],
-    icon: "/images/apps/postready.png",
     featured: true,
     links: [],
     problem:
@@ -254,13 +250,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "crystal-index",
+    ...mediaFor("crystal-index"),
     title: "Crystal Index",
     kind: "iOS app and website",
     oneLiner: "A crystal reference guide and collection app with photo identification, on iPhone and the web.",
     role: "Design and full-stack engineering",
     status: "Live on the App Store",
     stack: ["SwiftUI", "SwiftData", "CloudKit", "RevenueCat", "Vision model API"],
-    icon: "/images/apps/crystal-index.png",
     featured: false,
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/crystal-index/id6760981052" },
@@ -283,13 +279,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ceres",
+    ...mediaFor("ceres"),
     title: "Ceres Rising",
     kind: "iOS app",
     oneLiner: "A guided manifestation and meditation companion timed to the real lunar cycle.",
     role: "Design and engineering",
     status: "Live on the App Store",
     stack: ["Next.js", "Capacitor", "RevenueCat", "astronomy-engine"],
-    icon: "/images/apps/ceres.png",
     featured: false,
     links: [{ label: "App Store", href: "https://apps.apple.com/us/app/ceres-rising/id6813087089" }],
     problem:

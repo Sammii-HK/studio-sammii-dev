@@ -3,6 +3,8 @@
  * Order: a product I own and run, design-systems tooling, and open-source interaction craft.
  */
 
+import { mediaFor } from "./project-media";
+
 export type FeaturedWork = {
   slug: string;
   title: string;
@@ -26,13 +28,10 @@ export type FeaturedWork = {
 export const featuredWork: FeaturedWork[] = [
   {
     slug: "lunary",
+    ...mediaFor("lunary"),
     title: "Lunary",
     tagline: "A subscription astrology and journaling app",
     status: "Live",
-    image: "/images/web/lunary.webp",
-    imageAlt: "Lunary on iPhone: the daily home screen, a birth chart and a personal horoscope",
-    imageSize: { width: 1600, height: 1000 },
-    imageBg: "#0b0a10",
     summary:
       "I designed the product and its interface, built it end to end, and run it: billing, support and content. It shows what it looks like when one person owns a product well past launch.",
     proof: [
@@ -43,13 +42,10 @@ export const featuredWork: FeaturedWork[] = [
   },
   {
     slug: "saer",
+    ...mediaFor("saer"),
     title: "Saer",
     tagline: "Design systems for people and coding agents",
     status: "Create and the Design demo are live; the developer tooling is in private beta",
-    image: "/images/web/saer.webp",
-    imageAlt: "Saer Design showing a checkout screen at three linked viewport widths, with layers on the left",
-    imageSize: { width: 1600, height: 1000 },
-    imageBg: "#1c1a26",
     summary:
       "I designed and built the whole thing: a scanner that reads the colour, type and spacing a codebase really uses, a read-only MCP server so coding agents build with that system, and a canvas to design against it. It keeps a team's design system and its code telling the same story.",
     proof: [
@@ -60,13 +56,10 @@ export const featuredWork: FeaturedWork[] = [
   },
   {
     slug: "prism",
+    ...mediaFor("prism"),
     title: "Prism",
     tagline: "An open-source React component library",
     status: "Live, MIT licensed",
-    image: "/images/web/prism.webp",
-    imageAlt: "Prism's home page with a working notification settings panel",
-    imageSize: { width: 960, height: 600 },
-    imageBg: "#080808",
     summary:
       "I designed and built every component, the motion, the documentation site and the publishing pipeline. It is interaction craft that is practical: components a team can drop in without adding a dependency.",
     proof: [
