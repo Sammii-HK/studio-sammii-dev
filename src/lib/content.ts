@@ -1,32 +1,32 @@
 export const siteContent = {
   meta: {
-    title: "Studio Sammii | Senior design and product engineer, available for contract",
-    description: "Sammii Kellow is a London-based senior design and product engineer. Product UI, design systems, React, Next.js and SwiftUI. Available for contract roles and open to permanent.",
+    title: "Studio Sammii | Independent creative technology studio in London",
+    description: "Studio Sammii is an independent creative technology studio in London: website design and development, interactive experiences, motion, data visualisation, generative design and AI-powered products.",
     url: "https://studio.sammii.dev",
     image: "/images/hero.jpg",
   },
 
   hero: {
-    eyebrow: "Contract design and product engineering · London",
-    title: "Senior design and product engineer for teams that need to ship",
-    subhead: "I design and build product UI, design systems and front-ends in React, Next.js and SwiftUI. I've launched my own web products and iOS apps, and I run the systems that market them.",
+    eyebrow: "Independent creative technology studio · London",
+    title: "Design, code and motion in one independent studio",
+    subhead: "I'm Sammii Kellow. I design and build websites, interactive experiences, motion, data visualisation and AI-powered products for businesses, brands and agencies.",
     primaryCTA: {
-      text: "Start a conversation",
-      href: "/contact?topic=contract"
+      text: "Start a project",
+      href: "/contact"
     },
     secondaryCTA: {
-      text: "See case studies",
+      text: "See the work",
       href: "/work"
     }
   },
 
   availability: {
-    line: "Available for contract roles now. Hybrid in London, remote or on-site. Open to permanent.",
+    line: "Taking on new projects and contract work. London based, working remotely or on site.",
     rate: "£550 to £700 a day, depending on scope and IR35 status.",
   },
 
   intro: {
-    text: "I'm Sammii, a design engineer based in London. I work between design and code, turning product thinking into interfaces and systems that hold up in production. Recently that has meant Saer for design systems, Prism for components, Lunary on the web and five iOS apps through App Store review."
+    text: "I'm Sammii Kellow, a designer and engineer based in London. The studio works between design and code: websites, interactive experiences, motion, information design and AI-powered products. Recently that has meant Saer for design systems, Prism for components, Lunary on the web and five iOS apps through App Store review."
   },
 
   services: [
@@ -87,15 +87,15 @@ export const siteContent = {
   process: [
     {
       title: "Intro call",
-      text: "Twenty minutes on the team, the problem and what a good first month looks like. If I'm not the right fit, I'll say so."
+      text: "Twenty minutes on the project, the goal and the timeline. If I'm not the right fit, I'll say so."
     },
     {
-      title: "Terms in writing",
-      text: "Day rate, length, IR35 status, office days and notice agreed up front. Direct contract or through your agency."
+      title: "Proposal in writing",
+      text: "Scope, price or day rate, timeline and what you receive, agreed before any work starts."
     },
     {
-      title: "Ship in week one",
-      text: "Something small and real goes out in the first week, so access, codebase and review flow are proven early."
+      title: "Something real, early",
+      text: "A first working version goes out quickly, so you can see progress and steer it."
     },
     {
       title: "Weekly written updates",
@@ -164,7 +164,7 @@ export const siteContent = {
 
   about: {
     title: "About",
-    story: "I'm Sammii Kellow, a senior design engineer based in London.\n\nI've spent my career between product, design and front-end engineering. I like the part of the work where a good idea either survives contact with real code and real users, or doesn't, and I like making sure it does.\n\nOver the last year I've built and shipped my own products end to end: iOS apps in SwiftUI, a Next.js PWA, design system tools, a component library, and an automated content and operations stack that runs on a Mac mini. That work means I can pick up a codebase quickly, talk to designers and engineers in their own language, and care about the details that make a product feel finished.\n\nI'm taking contract roles now and I'm open to permanent ones.",
+    story: "I'm Sammii Kellow, a designer and engineer based in London, and I run Studio Sammii, an independent creative technology studio.\n\nI trained in graphic design and visual communication (MA Visual Communication), then moved into software engineering to build the things I was designing. Before founding the studio I worked in product teams as a front-end and design engineer.\n\nOver the last year I've built and shipped my own products end to end: iOS apps in SwiftUI, a Next.js PWA, design system tools, a component library, and an automated content and operations stack that runs on a Mac mini. That work means I can pick up a codebase quickly, talk to designers and engineers in their own language, and care about the details that make something feel finished.\n\nThe studio is founder-led, so the person you talk to is the person who designs and builds the work. I take on website projects, bespoke creative commissions and agency collaborations, and I keep experimenting, because new ideas start there.\n\nI'm taking new projects now, and I'm available for contract roles.",
     principles: [
       "Clarity first",
       "Accessibility always",
@@ -175,20 +175,20 @@ export const siteContent = {
 
   contact: {
     title: "Work with me",
-    description: "Hiring a senior design or product engineer, or stuck in App Store review? Send a short note to hello@sammii.dev or use the form. I reply within one working day.",
+    description: "Tell me about your project: a website, something bespoke, an agency collaboration or a retainer. Send a short note to hello@sammii.dev or use the form. I reply within one working day.",
     email: "hello@sammii.dev"
   },
 
   trust: [
-    "Available for contract now",
-    "London based. Hybrid, remote or on-site.",
+    "Taking new projects now",
+    "London based. Remote or on site.",
     "Clear terms. Weekly written updates."
   ],
 
   cta: {
-    heading: "Hiring for a design or product engineering role?",
-    text: "Tell me about the team and the work. I reply within one working day.",
-    button: "Start a conversation"
+    heading: "Have a project in mind?",
+    text: "A website, something bespoke or an agency collaboration. Tell me what you need and I reply within one working day.",
+    button: "Start a project"
   },
 
   // SAAS product names - these will be filtered from GitHub repos

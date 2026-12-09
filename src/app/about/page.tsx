@@ -66,7 +66,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button href="/contact?topic=contract" variant="primary">Start a conversation</Button>
+              <Button href="/contact" variant="primary">Start a project</Button>
               <Button href={`mailto:${contact.email}`} variant="ghost">Email {contact.email}</Button>
             </div>
           </div>

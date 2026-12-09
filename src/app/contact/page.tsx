@@ -2,10 +2,12 @@ import Container from "@/components/Container";
 import Section from "@/components/Section";
 import ContactForm from "@/components/ContactForm";
 import { siteContent } from "@/lib/content";
+import { topicGuidance, type TopicValue } from "@/lib/studio";
 
 export const metadata = {
   title: "Contact | Studio Sammii",
-  description: "Hiring a senior design or product engineer on contract, or stuck in App Store review? Send a short note. I reply within one working day.",
+  description: "Start a project: a website package, a bespoke creative commission, an agency partnership or a retainer. Send a short note. I reply within one working day.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage({
@@ -15,6 +17,7 @@ export default async function ContactPage({
 }) {
   const { contact, availability } = siteContent;
   const { deposit, topic } = await searchParams;
+  const guide = topic && topic in topicGuidance ? topicGuidance[topic as TopicValue] : null;
 
   return (
     <>
@@ -93,8 +96,7 @@ export default async function ContactPage({
               <div className="mt-8 p-6 bg-neutral-50 dark:bg-neutral-900 rounded-xl">
                 <h3 className="font-medium text-black dark:text-white mb-2">Useful to include</h3>
                 <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                  For contract roles: start date, length, day rate or band, IR35 status and how many office days.
-                  For App Review Rescue: the guideline number and the full rejection message from App Store Connect.
+                  {guide ? guide.include : "Pick what this is about and I will suggest what to include. A sentence or two is plenty to start."}
                 </p>
               </div>
             </div>

@@ -1,21 +1,23 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { MapPin, PoundSterling, Clock } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin, Clock } from "lucide-react";
 import Container from "./Container";
 import Button from "./Button";
 import { SpotlightCard } from "@/prism/primitives/spotlight-card";
 import { PulseDot } from "@/prism/components/pulse-dot";
 import { siteContent } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
+import { routes } from "@/lib/studio";
 
 const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * The hero: who, what and how to start on the left; on the right, a live availability card with the terms a
- * hiring manager scans for first, and the apps shipped so far. Sits on the same pastel wash as sammii.dev.
+ * The hero: who, what and how to start on the left; on the right, the three ways to work with the studio and the
+ * products shipped so far. Sits on the same pastel wash as sammii.dev.
  */
 export default function Hero() {
-  const { hero, availability, contact } = siteContent;
+  const { hero, contact } = siteContent;
   const shipped = caseStudies.filter((s) => s.icon && s.status.startsWith("Live"));
   // The last word of the title carries the accent ink.
   const cut = hero.title.lastIndexOf(" ");
@@ -54,20 +56,27 @@ export default function Hero() {
               <div className="flex items-center gap-3">
                 <PulseDot size={9} colour="#22c55e" />
                 <h2 className="font-sans text-sm font-semibold tracking-normal text-black dark:text-white">
-                  Available for contract now
+                  Taking new projects
                 </h2>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{availability.line}</p>
-              <dl className="mt-5 grid gap-3 border-t border-[var(--line)] pt-5 text-sm">
-                <div className="flex items-start gap-3">
-                  <dt className="sr-only">Day rate</dt>
-                  <PoundSterling aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
-                  <dd className="text-neutral-800 dark:text-neutral-200">{availability.rate}</dd>
-                </div>
+              <ul className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                {routes.map((route) => (
+                  <li key={route.id}>
+                    <Link href={route.cta.href} className="group flex items-start justify-between gap-3 py-3.5">
+                      <span>
+                        <span className="block font-medium text-black dark:text-white">{route.title}</span>
+                        <span className="mt-0.5 block text-sm leading-snug text-muted">{route.summary}</span>
+                      </span>
+                      <ArrowRight aria-hidden="true" size={16} className="mt-1 shrink-0 text-dim transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-5 grid gap-3 text-sm">
                 <div className="flex items-start gap-3">
                   <dt className="sr-only">Location</dt>
                   <MapPin aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
-                  <dd className="text-neutral-800 dark:text-neutral-200">London. Hybrid, remote or on-site.</dd>
+                  <dd className="text-neutral-800 dark:text-neutral-200">London. Remote or on site.</dd>
                 </div>
                 <div className="flex items-start gap-3">
                   <dt className="sr-only">Response time</dt>

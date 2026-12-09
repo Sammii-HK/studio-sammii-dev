@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowRight, Code2, Layers, ScanSearch, Smartphone, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bot, ChartNoAxesColumn, Code2, Globe, Layers, Orbit, ScanSearch, Smartphone, Sparkles, Waves, type LucideIcon } from "lucide-react";
 import { SpotlightCard } from "@/prism/primitives/spotlight-card";
 
 type ServiceCardProps = {
@@ -16,6 +16,13 @@ const ICONS: Record<string, LucideIcon> = {
   "/services#design-systems": Layers,
   "/services#audits": ScanSearch,
   "/app-review-rescue": Smartphone,
+  "/websites": Globe,
+  "/services/creative-technology": Sparkles,
+  "/services/design-engineering": Layers,
+  "/services/interaction-and-motion-design": Waves,
+  "/services/information-design-and-data-visualisation": ChartNoAxesColumn,
+  "/services/generative-design-and-creative-coding": Orbit,
+  "/services/ai-and-emerging-technologies": Bot,
 };
 
 export default function ServiceCard({ title, summary, href, index = 0 }: ServiceCardProps) {

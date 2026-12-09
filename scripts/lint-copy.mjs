@@ -21,12 +21,9 @@ const walk = (dir) =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 
-// Uncommitted contact-form work in the main checkout rewrites these two files; they are skipped until it lands,
-// then this list should be emptied and their dashes fixed there.
-const PENDING = new Set([join("src", "app", "api", "contact", "route.ts"), join("src", "components", "ContactForm.tsx")]);
 const files = walk(join(root, "src"))
   .filter((f) => /\.(tsx?|mjs|css|md)$/.test(f))
-  .filter((f) => !PENDING.has(relative(root, f)));
+  ;
 const problems = [];
 const report = (file, n, rule, line) => problems.push(`${relative(root, file)}:${n}  ${rule}  ${line.trim().slice(0, 120)}`);
 const allowed = (line, rule) => new RegExp(`lint-allow ${rule}\\b`).test(line);
