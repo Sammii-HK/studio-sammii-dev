@@ -4,6 +4,8 @@ import Button from "@/components/Button";
 import ServiceCard from "@/components/ServiceCard";
 import { siteContent } from "@/lib/content";
 import { routes, disciplines, websiteDiscipline } from "@/lib/studio";
+import FaqSection from "@/components/FaqSection";
+import { servicesFaqs } from "@/lib/faqs";
 
 export const metadata = {
   title: "Services | Studio Sammii",
@@ -118,6 +120,7 @@ export default function ServicesPage() {
           </div>
         </Container>
       </Section>
+      <FaqSection faqs={servicesFaqs} />
     </>
   );
 }

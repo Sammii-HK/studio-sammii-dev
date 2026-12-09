@@ -12,6 +12,8 @@ import { AnimatedBorder } from "@/prism/components/animated-border";
 import { siteContent } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
 import { disciplines, websiteDiscipline } from "@/lib/studio";
+import FaqSection from "@/components/FaqSection";
+import { homeFaqs } from "@/lib/faqs";
 
 export const metadata = {
   title: siteContent.meta.title,
@@ -181,6 +183,7 @@ export default function Home() {
           </div>
         </Container>
       </Section>
+      <FaqSection faqs={homeFaqs} />
     </>
   );
 }

@@ -19,5 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy",
   ];
-  return paths.map((path) => ({ url: `${base}${path}`, changeFrequency: "monthly", priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8 }));
+  const lastModified = new Date();
+  return paths.map((path) => ({ lastModified, url: `${base}${path}`, changeFrequency: "monthly", priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8 }));
 }

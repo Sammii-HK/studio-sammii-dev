@@ -59,6 +59,17 @@ export default async function ServicePage({ params }: Props) {
           areaServed: "Worldwide",
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteContent.meta.url },
+            { "@type": "ListItem", position: 2, name: "Services", item: `${siteContent.meta.url}/services` },
+            { "@type": "ListItem", position: 3, name: d.title, item: `${siteContent.meta.url}/services/${d.slug}` },
+          ],
+        }}
+      />
       <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">

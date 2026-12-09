@@ -1,6 +1,7 @@
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
+import JsonLd from "@/components/JsonLd";
 import { siteContent } from "@/lib/content";
 import {
   websitePackages,
@@ -26,8 +27,42 @@ const bullet = (text: string) => (
 
 export default function WebsitesPage() {
   const { contact } = siteContent;
+  // Price ranges are written "£350 to £550"; schema.org wants numbers, so read them from the same string.
+  const range = (price: string) => (price.match(/[\d,]+/g) ?? []).map((n) => Number(n.replace(/,/g, "")));
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Website packages",
+          itemListElement: websitePackages.map((pkg, i) => {
+            const [low, high] = range(pkg.price);
+            return {
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Service",
+                name: pkg.name,
+                description: pkg.forWho,
+                provider: { "@id": `${siteContent.meta.url}/#studio` },
+                offers: { "@type": "AggregateOffer", priceCurrency: "GBP", lowPrice: low, highPrice: high },
+              },
+            };
+          }),
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f: { q?: string; a?: string; question?: string; answer?: string }) => ({
+            "@type": "Question",
+            name: f.q ?? f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.a ?? f.answer },
+          })),
+        }}
+      />
       <Section className="wash border-b border-[var(--line)]">
         <Container>
           <div className="max-w-3xl">
