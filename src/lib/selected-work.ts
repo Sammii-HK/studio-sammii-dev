@@ -30,9 +30,9 @@ export const featuredWork: FeaturedWork[] = [
     tagline: "A subscription astrology and journaling app",
     status: "Live",
     image: "/images/web/lunary.webp",
-    imageAlt: "Lunary's birth chart page with a chart wheel",
-    imageSize: { width: 960, height: 600 },
-    imageBg: "#f6f2fd",
+    imageAlt: "Lunary on iPhone: the daily home screen, a birth chart and a personal horoscope",
+    imageSize: { width: 1600, height: 1000 },
+    imageBg: "#0b0a10",
     summary:
       "I designed the product and its interface, built it end to end, and run it: billing, support and content. It shows what it looks like when one person owns a product well past launch.",
     proof: [
