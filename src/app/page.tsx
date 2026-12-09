@@ -1,16 +1,16 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowRight, CalendarCheck, FileText, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, FileText, MapPin } from "lucide-react";
 import Hero from "@/components/Hero";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import ServiceCard from "@/components/ServiceCard";
-import CaseStudyCard from "@/components/CaseStudyCard";
 import Button from "@/components/Button";
-import WebProducts from "@/components/WebProducts";
+import FeaturedProject from "@/components/FeaturedProject";
+import { featuredWork, experimentSlugs } from "@/lib/selected-work";
+import { webProducts } from "@/lib/web-products";
 import { AnimatedBorder } from "@/prism/components/animated-border";
 import { siteContent } from "@/lib/content";
-import { caseStudies } from "@/lib/case-studies";
 import { disciplines, websiteDiscipline } from "@/lib/studio";
 import FaqSection from "@/components/FaqSection";
 import { homeFaqs } from "@/lib/faqs";
@@ -21,13 +21,11 @@ export const metadata = {
 };
 
 const TRUST_ICONS = [CalendarCheck, MapPin, FileText];
-const APPS_AND_SYSTEMS = ["iprep", "strata", "crystal-index", "ceres", "postready", "content-ops-fleet"];
+const experiments = experimentSlugs.map((slug) => webProducts.find((p) => p.slug === slug)!);
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Home() {
   const { intro, process, trust, cta, contact } = siteContent;
-  // The web products have their own section above, so this row is the apps and the system behind them.
-  const featured = APPS_AND_SYSTEMS.map((slug) => caseStudies.find((study) => study.slug === slug)!);
 
   return (
     <>
@@ -45,41 +43,29 @@ export default function Home() {
         </Container>
       </Section>
 
+      {/* Selected work: three projects with room to show depth, chosen for the buyers this studio wants. */}
       <Section reveal={false} className="pt-0 md:pt-0">
-        <Container>
-          <div data-reveal className="mb-12">
-            <p className="eyebrow mb-3">Live on the web</p>
-            <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Products you can open.</h2>
-            <p className="max-w-2xl text-lg text-muted">
-              Design tools, components and web apps I&apos;ve designed and built, each running in the browser.
-            </p>
-          </div>
-          <WebProducts />
-        </Container>
-      </Section>
-
-      <Section reveal={false} className="border-y border-[var(--line)] bg-paper">
         <Container>
           <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow mb-3">iOS and systems</p>
-              <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Built, shipped, maintained.</h2>
+              <p className="eyebrow mb-3">Selected work</p>
+              <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Designed, built, shipped, run.</h2>
               <p className="max-w-2xl text-lg text-muted">
-                iPhone apps taken through App Store review, and the system that runs behind my products.
+                Three projects I own end to end, each with what I did, what I decided and what is actually live. No
+                client logos and no invented numbers.
               </p>
             </div>
             <Link
               href="/work"
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-black hover:text-ink-accent dark:text-white"
             >
-              All case studies
+              All work
               <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((study, i) => (
-              <CaseStudyCard key={study.slug} study={study} index={i % 3} />
+          <div className="grid gap-8">
+            {featuredWork.map((work, i) => (
+              <FeaturedProject key={work.slug} work={work} index={i} />
             ))}
           </div>
         </Container>
@@ -106,6 +92,34 @@ export default function Home() {
             <Link href="/services#audits" className="underline underline-offset-4">audits</Link> and{" "}
             <Link href="/app-review-rescue" className="underline underline-offset-4">App Review Rescue</Link>.
           </p>
+        </Container>
+      </Section>
+
+      {/* Founder products: small on purpose. The full catalogue, experiments and iPhone apps are on the Work page. */}
+      <Section reveal={false} className="border-y border-[var(--line)] bg-paper">
+        <Container>
+          <div data-reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow mb-3">Founder products</p>
+              <h2 className="text-3xl font-semibold text-black dark:text-white">Tools and experiments I run myself.</h2>
+            </div>
+            <Link href="/work" className="group inline-flex items-center gap-1.5 text-sm font-medium text-black hover:text-ink-accent dark:text-white">
+              The full catalogue
+              <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
+            {experiments.map((p) => (
+              <li key={p.slug} className="border-t border-[var(--line)] pt-4">
+                <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 font-medium text-black dark:text-white">
+                  {p.title}
+                  <ArrowUpRight aria-hidden="true" size={14} className="text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                <p className="text-xs text-dim">{p.kind}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{p.oneLiner}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 

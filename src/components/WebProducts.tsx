@@ -66,7 +66,15 @@ export default function WebProducts() {
         </SpotlightCard>
       </div>
 
-      {webProducts.map((product, i) => (
+      <WebProductCards products={webProducts} />
+    </div>
+  );
+}
+
+function WebProductCards({ products }: { products: WebProduct[] }) {
+  return (
+    <>
+      {products.map((product, i) => (
         <div key={product.slug} data-reveal className="h-full" style={{ "--i": i % 3 } as CSSProperties}>
           <SpotlightCard className={cardClass}>
             <Image
@@ -86,6 +94,15 @@ export default function WebProducts() {
           </SpotlightCard>
         </div>
       ))}
+    </>
+  );
+}
+
+/** A plain grid of product cards, for the Work page. */
+export function WebProductGrid({ products }: { products: WebProduct[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <WebProductCards products={products} />
     </div>
   );
 }
