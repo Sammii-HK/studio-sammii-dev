@@ -6,13 +6,13 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 import FeaturedProject from "@/components/FeaturedProject";
 import { WebProductGrid } from "@/components/WebProducts";
 import { caseStudies } from "@/lib/case-studies";
-import { featuredWork, professionalWork, experimentSlugs } from "@/lib/selected-work";
+import { featuredWork, experimentSlugs } from "@/lib/selected-work";
 import { webProducts } from "@/lib/web-products";
 
 export const metadata = {
   title: "Work | Studio Sammii",
   description:
-    "Selected work and the wider catalogue: Lunary, Saer and Prism in depth, professional work, shipped iPhone apps, an operations stack and experiments, designed and built by Sammii Kellow.",
+    "Selected work and the wider catalogue: Lunary, Saer and Prism in depth, shipped iPhone apps, an operations stack and experiments, designed and built by Sammii Kellow.",
   alternates: { canonical: "/work" },
 };
 
@@ -31,8 +31,8 @@ export default function WorkPage() {
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold tracking-tight mb-6 dark:text-white">Work</h1>
             <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Three projects in depth, then everything else, sorted by what it actually is: professional work, products
-              I operate, apps, and experiments. Each is labelled so you can tell client work from my own.
+              Three projects in depth, then everything else, sorted by what it is: apps and systems I run, and
+              experiments. All of it is my own work, designed and built by me.
             </p>
           </div>
         </Container>
@@ -44,33 +44,6 @@ export default function WorkPage() {
           <div className="grid gap-8">
             {featuredWork.map((work, i) => (
               <FeaturedProject key={work.slug} work={work} index={i} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section reveal={false} className="border-t border-[var(--line)]">
-        <Container>
-          <h2 data-reveal className="mb-3 text-3xl font-semibold text-black dark:text-white">Professional work</h2>
-          <p className="mb-8 max-w-2xl text-muted">
-            Work done inside a team or company. I have no client case studies to show yet, and I would rather say so than
-            imply them.
-          </p>
-          <div className="grid gap-6">
-            {professionalWork.map((job) => (
-              <div key={job.org} className="rounded-2xl border border-[var(--line)] bg-raised p-6 sm:p-8">
-                <h3 className="text-xl font-semibold text-black dark:text-white">{job.org}</h3>
-                <p className="mb-4 text-sm text-dim">{job.role}</p>
-                <ul className="max-w-3xl space-y-2">
-                  {job.points.map((point) => (
-                    <li key={point} className="flex items-start leading-relaxed text-muted">
-                      <span className="mr-2 text-neutral-400" aria-hidden="true">•</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-sm text-muted">{job.note}</p>
-              </div>
             ))}
           </div>
         </Container>

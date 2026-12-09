@@ -128,19 +128,5 @@ export const featuredWork: FeaturedWork[] = [
 
 export const getFeatured = (slug: string) => featuredWork.find((w) => w.slug === slug);
 
-/** Employer and team work, kept apart from client work and from products I operate. */
-export const professionalWork = [
-  {
-    org: "Garden Computing",
-    role: "Founding design engineer",
-    points: [
-      "Built the component library and design system from scratch: shared primitives, design tokens and a Radix-based headless component layer",
-      "Designed the marketing homepage and rebuilt it with that system",
-      "Named and designed Waffle, Garden's largest demo, and implemented substantial parts of it under a tight deadline so it was ready to present",
-    ],
-    note: "Waffle was a demo product built to be presented, not a customer's production deployment. There is no public link to show.",
-  },
-];
-
 /** The broader catalogue lives on the Work page. Experiments and smaller tools, none of them client work. */
 export const experimentSlugs = ["design", "gamut", "type-lab", "orbit"];
