@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${study.title} case study | Studio Sammii`,
     description: study.oneLiner,
+    alternates: { canonical: `/work/${study.slug}` },
   };
 }
 
@@ -82,6 +83,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
           </div>
+          {study.image && (
+            <Image
+              src={study.image}
+              alt={study.imageAlt ?? ""}
+              width={1600}
+              height={1000}
+              priority
+              sizes="(min-width: 1024px) 1100px, 100vw"
+              className="mt-10 w-full max-w-5xl rounded-2xl border border-[var(--line)]"
+            />
+          )}
         </Container>
       </Section>
 
@@ -89,11 +101,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <Container>
           <div className="max-w-3xl space-y-12">
             <div>
-              <h2 className="text-2xl font-semibold mb-4 dark:text-white">The problem</h2>
+              <h2 className="text-2xl font-semibold mb-4 dark:text-white">The brief</h2>
               <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{study.problem}</p>
             </div>
+            {study.ownership && (
+              <div>
+                <h2 className="text-2xl font-semibold mb-4 dark:text-white">My role and ownership</h2>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{study.ownership}</p>
+              </div>
+            )}
             <div>
-              <h2 className="text-2xl font-semibold mb-4 dark:text-white">What I did</h2>
+              <h2 className="text-2xl font-semibold mb-4 dark:text-white">{study.ownership ? "What I designed and built" : "What I did"}</h2>
               <ul className="space-y-3">
                 {study.whatIDid.map((item) => (
                   <li key={item} className="text-neutral-600 dark:text-neutral-400 leading-relaxed flex items-start">
@@ -103,6 +121,32 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 ))}
               </ul>
             </div>
+            {study.decision && (
+              <div>
+                <h2 className="text-2xl font-semibold mb-4 dark:text-white">A decision that mattered</h2>
+                <h3 className="mb-2 font-medium text-black dark:text-white">{study.decision.title}</h3>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{study.decision.body}</p>
+              </div>
+            )}
+            {study.delivery && (
+              <div>
+                <h2 className="text-2xl font-semibold mb-4 dark:text-white">What shipped</h2>
+                <ul className="space-y-3">
+                  {study.delivery.map((item) => (
+                    <li key={item} className="text-neutral-600 dark:text-neutral-400 leading-relaxed flex items-start">
+                      <span className="text-neutral-400 mr-3" aria-hidden="true">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {study.maturity && (
+              <div>
+                <h2 className="text-2xl font-semibold mb-4 dark:text-white">Maturity and availability</h2>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{study.maturity}</p>
+              </div>
+            )}
             <div>
               <h2 className="text-2xl font-semibold mb-4 dark:text-white">What it shows</h2>
               <ul className="space-y-3">
@@ -121,12 +165,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Section>
         <Container>
           <div className="max-w-3xl">
-            <h2 className="text-2xl font-semibold mb-4 dark:text-white">Need this on your team?</h2>
+            <h2 className="text-2xl font-semibold mb-4 dark:text-white">Want this kind of work for your project?</h2>
             <p className="text-neutral-600 dark:text-neutral-400 mb-6">
-              I take contract roles as a senior design or product engineer, and I&apos;m open to permanent.
+              Tell me what you are making. Website packages, bespoke commissions and agency partnerships all start with a short note.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button href="/contact?topic=contract" variant="primary">Start a conversation</Button>
+              <Button href="/contact" variant="primary">Start a project</Button>
               <Button href="/work" variant="ghost">More case studies</Button>
             </div>
           </div>

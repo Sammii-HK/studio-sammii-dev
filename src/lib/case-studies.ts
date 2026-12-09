@@ -8,6 +8,13 @@ export type CaseStudy = {
   stack: string[];
   icon?: string;
   featured: boolean;
+  /** Optional extras for the longer case studies. */
+  ownership?: string;
+  decision?: { title: string; body: string };
+  delivery?: string[];
+  maturity?: string;
+  image?: string;
+  imageAlt?: string;
   links: { label: string; href: string }[];
   problem: string;
   whatIDid: string[];
@@ -18,6 +25,48 @@ export type CaseStudy = {
 // Keep claims to what the code and App Store listings show; no traffic or revenue figures.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "saer",
+    title: "Saer",
+    kind: "Design systems for people and coding agents",
+    oneLiner:
+      "Reads the design system out of your code, gives it to coding agents over MCP, lets you design against it on a canvas, and guards pull requests against drift.",
+    role: "Founder: product, design and engineering",
+    status: "Create and the Design demo are live; the scanner, agent tools and Guard are in private beta",
+    stack: ["Python", "MCP", "CSS analysis"],
+    featured: false,
+    image: "/images/web/saer.webp",
+    imageAlt: "Saer Design showing a checkout screen at three linked viewport widths, with layers on the left",
+    links: [
+      { label: "saer.app", href: "https://saer.app" },
+      { label: "Try the Design demo", href: "https://design.saer.app" }
+    ],
+    problem:
+      "Coding agents build interfaces without knowing the design system a team already has, and design systems drift one pull request at a time. Teams end up with the system in Figma, a different one in code, and an agent guessing at both.",
+    ownership:
+      "I own it end to end as a solo founder: the product thinking, the interface, the scanner, the MCP server and the browser canvas.",
+    whatIDid: [
+      "Built a scanner that reconstructs the colour, typography and spacing scales and the components a codebase actually uses",
+      "Reported exact and near-match drift against that reconstructed system, with static accessibility checks",
+      "Served the system to coding agents through a read-only local MCP server, so agents build with the real system",
+      "Designed and built a browser canvas for designing against the system, with a checkout demo shown at three linked viewport widths",
+      "Packaged the scanner as a compiled macOS build for Apple Silicon that needs no Python installed"
+    ],
+    decision: {
+      title: "Deterministic, local, no model at scan time",
+      body: "The scan runs on your machine with no account and no model call. The same code always produces the same system, and your source never leaves your laptop. Agents receive that evidence read-only, so they can use the system but cannot rewrite it. Results are repeatable because nothing in the scan is probabilistic."
+    },
+    delivery: [
+      "Create and the Design demo are live and can be opened in a browser; the demo edits a bundled checkout, not your own code",
+      "The scanner, component library, agent tools and pull request Guard are in private beta for macOS on Apple Silicon and are not publicly available",
+    ],
+    maturity: "Live in part; the developer tooling is in private beta.",
+    shows: [
+      "Design systems thinking applied to developer tooling, not only to screens",
+      "Deciding what a tool should not do: no model at scan time, read-only access for agents",
+      "Being clear about what is live, what is a demo and what is still in beta"
+    ]
+  },
+  {
     slug: "prism",
     title: "Prism",
     kind: "React component library",
@@ -27,6 +76,18 @@ export const caseStudies: CaseStudy[] = [
     stack: ["React", "TypeScript", "requestAnimationFrame", "Zero dependencies"],
     icon: "/images/apps/prism.png",
     featured: true,
+    image: "/images/web/prism.webp",
+    imageAlt: "Prism's home page with a working notification settings panel",
+    ownership: "Design and engineering, all of it: the components, the motion, the documentation site and the release pipeline.",
+    decision: {
+      title: "Write the physics, keep the dependencies at zero",
+      body: "Rather than adopting a motion library, the springs are a few lines of maths running on requestAnimationFrame. That keeps the runtime dependency count at zero, keeps the motion tunable, and means a team can adopt a component without inheriting a framework."
+    },
+    delivery: [
+      "Published and open source under MIT, so the code and the claims can be checked",
+      "Studio Sammii's own site is built with it: the spotlight cards, animated border and cursor glow are Prism components",
+    ],
+    maturity: "Live and open source.",
     links: [
       { label: "prism.sammii.dev", href: "https://prism.sammii.dev" },
       { label: "Source on GitHub", href: "https://github.com/Sammii-HK/prism" }
@@ -56,6 +117,21 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "Prisma", "Postgres", "Stripe", "astronomy-engine"],
     icon: "/images/apps/lunary.png",
     featured: true,
+    image: "/images/web/lunary.webp",
+    imageAlt: "Lunary's birth chart page with a chart wheel",
+    ownership:
+      "I own all of it as a solo founder: product, design, engineering, billing, content and customer support.",
+    decision: {
+      title: "Calculate the sky on the device",
+      body: "Planetary positions are computed in the app with astronomy-engine instead of fetched from a server, so the astronomy layer works offline. Cache lifetimes adapt to how fast each planet moves."
+    },
+    delivery: [
+      "Live with paying subscribers, billed through Stripe",
+      "Customer support is handled directly by me",
+      "Onboarding and navigation were reworked after a session recording showed someone struggling to find their birth chart",
+      "The native iOS build has been through repeated App Review rounds under guideline 4.3(b)",
+    ],
+    maturity: "Live. The web app is open to anyone at lunary.app.",
     links: [{ label: "lunary.app", href: "https://lunary.app" }],
     problem:
       "Astrology apps tend to be generic daily horoscopes. Lunary calculates real planetary positions for the user's own chart and builds a journaling habit around them, so it becomes more personal the longer someone uses it.",
