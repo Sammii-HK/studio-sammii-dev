@@ -43,7 +43,7 @@ export default function WebsitesPage() {
               Tired, repetitive or hard to read on a phone? I can fix that in days, not months. I do both the design
               and the build, and check the finished pages so everything stays consistent.
             </p>
-            <Button href="/contact" variant="primary" icon="arrow">Talk to me</Button>
+            <Button href="/contact?topic=packages" variant="primary" icon="arrow">Talk to me</Button>
           </div>
         </Container>
       </Section>
@@ -70,6 +70,32 @@ export default function WebsitesPage() {
                 <ul className="space-y-2">{pkg.notIncluded.map(bullet)}</ul>
               </article>
             ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-semibold mb-4 dark:text-white">Bigger or different website projects</h2>
+            <p className="text-neutral-600 dark:text-neutral-400 mb-6">
+              The packages above have a fixed scope. Anything else is a short conversation and a written proposal, with
+              no price list to fit into.
+            </p>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 mb-8">
+              {[
+                "Premium brand websites",
+                "Ecommerce websites",
+                "Portfolio websites",
+                "Landing pages",
+                "Website redesigns",
+                "Interactive and immersive websites",
+                "CMS implementation",
+                "Performance and accessibility improvements",
+                "Ongoing maintenance and support",
+              ].map(bullet)}
+            </ul>
+            <Button href="/contact?topic=bespoke" variant="ghost" icon="arrow">Ask for a proposal</Button>
           </div>
         </Container>
       </Section>
@@ -147,7 +173,7 @@ export default function WebsitesPage() {
               Send me your site address and what is not working. I will suggest the simplest package.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button href="/contact" variant="primary" icon="arrow">Talk to me</Button>
+              <Button href="/contact?topic=packages" variant="primary" icon="arrow">Talk to me</Button>
               <Button href={`mailto:${contact.email}`} variant="ghost" icon="mail">Email {contact.email}</Button>
             </div>
           </div>

@@ -6,6 +6,7 @@ const navigation = [
   { name: "Services", href: "/services" },
   { name: "Websites", href: "/websites" },
   { name: "Work", href: "/work" },
+  { name: "Agencies", href: "/agencies" },
   { name: "Design", href: "https://design.sammii.dev" },
   { name: "App Review Rescue", href: "/app-review-rescue" },
   { name: "Rejection Decoder", href: "/app-review-rescue/decoder" },

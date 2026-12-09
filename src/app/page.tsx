@@ -11,6 +11,7 @@ import WebProducts from "@/components/WebProducts";
 import { AnimatedBorder } from "@/prism/components/animated-border";
 import { siteContent } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
+import { disciplines, websiteDiscipline } from "@/lib/studio";
 
 export const metadata = {
   title: siteContent.meta.title,
@@ -22,7 +23,7 @@ const APPS_AND_SYSTEMS = ["iprep", "strata", "crystal-index", "ceres", "postread
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Home() {
-  const { intro, services, process, trust, cta, contact } = siteContent;
+  const { intro, process, trust, cta, contact } = siteContent;
   // The web products have their own section above, so this row is the apps and the system behind them.
   const featured = APPS_AND_SYSTEMS.map((slug) => caseStudies.find((study) => study.slug === slug)!);
 
@@ -86,17 +87,23 @@ export default function Home() {
         <Container>
           <div data-reveal className="mb-12">
             <p className="eyebrow mb-3">Services</p>
-            <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">How I can help.</h2>
+            <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">What the studio makes.</h2>
             <p className="max-w-2xl text-lg text-muted">
-              Mostly contract roles inside product teams, plus a few fixed-scope offers.
+              Start with a website package, commission something bespoke, or bring me in as a specialist partner.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {services.map((service, i) => (
-              <ServiceCard key={service.title} title={service.title} summary={service.summary} href={service.href} index={i % 2} />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <ServiceCard title={websiteDiscipline.title} summary={websiteDiscipline.summary} href={websiteDiscipline.href} index={0} />
+            {disciplines.map((d, i) => (
+              <ServiceCard key={d.slug} title={d.title} summary={d.summary} href={`/services/${d.slug}`} index={(i + 1) % 3} />
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted">
+            Also: <Link href="/services#contract" className="underline underline-offset-4">embedded contract work</Link>,{" "}
+            <Link href="/services#audits" className="underline underline-offset-4">audits</Link> and{" "}
+            <Link href="/app-review-rescue" className="underline underline-offset-4">App Review Rescue</Link>.
+          </p>
         </Container>
       </Section>
 
@@ -105,7 +112,7 @@ export default function Home() {
         <Container>
           <div data-reveal className="mb-12">
             <p className="eyebrow mb-3">Process</p>
-            <h2 className="text-4xl font-semibold text-black dark:text-white">How a contract starts.</h2>
+            <h2 className="text-4xl font-semibold text-black dark:text-white">How a project starts.</h2>
           </div>
           <div className="relative">
             <div aria-hidden="true" className="absolute top-[18px] right-0 left-0 hidden h-px bg-[var(--line)] lg:block">
@@ -161,7 +168,7 @@ export default function Home() {
                 </h2>
                 <p className="mb-8 text-lg text-muted">{cta.text}</p>
                 <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                  <Button href="/contact?topic=contract" variant="primary" icon="arrow">
+                  <Button href="/contact" variant="primary" icon="arrow">
                     {cta.button}
                   </Button>
                   <Button href={`mailto:${contact.email}`} variant="ghost" icon="mail">

@@ -8,6 +8,7 @@ import ThemeProvider from "@/components/ThemeProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { CursorGlow } from "@/prism/primitives/cursor-glow";
 import { siteContent } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,13 +32,6 @@ export const metadata: Metadata = {
     description: siteContent.meta.description,
     url: siteContent.meta.url,
     siteName: "Studio Sammii",
-    images: [
-      {
-        url: siteContent.meta.image,
-        width: 1200,
-        height: 630,
-      },
-    ],
     locale: "en_GB",
     type: "website",
   },
@@ -45,7 +39,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteContent.meta.title,
     description: siteContent.meta.description,
-    images: [siteContent.meta.image],
   },
 };
 
@@ -64,6 +57,26 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} ${jost.variable} antialiased`}>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "ProfessionalService",
+                "@id": `${siteContent.meta.url}/#studio`,
+                name: "Studio Sammii",
+                url: siteContent.meta.url,
+                description: siteContent.meta.description,
+                email: siteContent.contact.email,
+                areaServed: "Worldwide",
+                address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+                founder: { "@type": "Person", name: "Sammii Kellow", url: "https://sammii.dev" },
+                sameAs: ["https://www.linkedin.com/in/sammii", "https://github.com/Sammii-HK", "https://x.com/technicalyblond", "https://sammii.dev"],
+              },
+              { "@type": "WebSite", "@id": `${siteContent.meta.url}/#website`, url: siteContent.meta.url, name: "Studio Sammii", publisher: { "@id": `${siteContent.meta.url}/#studio` } },
+            ],
+          }}
+        />
         <ThemeProvider>
           <Header />
           <main>{children}</main>
