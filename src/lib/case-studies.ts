@@ -58,7 +58,6 @@ export const caseStudies: CaseStudy[] = [
     delivery: [
       "Create and the Design demo are live and can be opened in a browser; the demo edits a bundled checkout, not your own code",
       "The scanner, component library, agent tools and pull request Guard are in private beta for macOS on Apple Silicon and are not publicly available",
-      "No customer, usage or revenue figures are claimed"
     ],
     maturity: "Live in part; the developer tooling is in private beta.",
     shows: [
@@ -87,7 +86,6 @@ export const caseStudies: CaseStudy[] = [
     delivery: [
       "Published and open source under MIT, so the code and the claims can be checked",
       "Studio Sammii's own site is built with it: the spotlight cards, animated border and cursor glow are Prism components",
-      "No adoption figures are claimed"
     ],
     maturity: "Live and open source.",
     links: [
@@ -132,7 +130,6 @@ export const caseStudies: CaseStudy[] = [
       "Customer support is handled directly by me",
       "Onboarding and navigation were reworked after a session recording showed someone struggling to find their birth chart",
       "The native iOS build has been through repeated App Review rounds under guideline 4.3(b)",
-      "No revenue, subscriber or traffic figures are claimed here"
     ],
     maturity: "Live. The web app is open to anyone at lunary.app.",
     links: [{ label: "lunary.app", href: "https://lunary.app" }],

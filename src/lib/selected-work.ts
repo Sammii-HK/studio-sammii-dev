@@ -85,7 +85,6 @@ export const featuredWork: FeaturedWork[] = [
     delivered: [
       "Create and the Design demo are live and can be opened now; the demo edits a bundled checkout, not your code",
       "The scanner, component library, agent tools and Guard are in private beta, not publicly available",
-      "No customer or usage figures are claimed",
     ],
     links: [
       { label: "saer.app", href: "https://saer.app" },
@@ -117,7 +116,6 @@ export const featuredWork: FeaturedWork[] = [
     delivered: [
       "Published and open source under MIT, so the code and the claims can be checked",
       "This site is built with it: the spotlight cards, animated border and cursor glow here are Prism components",
-      "No adoption figures are claimed",
     ],
     links: [
       { label: "prism.sammii.dev", href: "https://prism.sammii.dev" },

@@ -51,8 +51,7 @@ export default function Home() {
               <p className="eyebrow mb-3">Selected work</p>
               <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Designed, built, shipped, run.</h2>
               <p className="max-w-2xl text-lg text-muted">
-                Three projects I own end to end, each with what I did, what I decided and what is actually live. No
-                client logos and no invented numbers.
+                Three projects I own end to end, each with what I did, what I decided and what is live.
               </p>
             </div>
             <Link
