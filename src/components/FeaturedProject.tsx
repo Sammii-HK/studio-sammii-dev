@@ -13,19 +13,19 @@ export default function FeaturedProject({ work, index = 0 }: { work: FeaturedWor
   return (
     <article data-reveal className="scroll-mt-24">
       <SpotlightCard className="overflow-hidden rounded-3xl !border-[var(--line)] bg-raised">
-        <div className={`grid lg:grid-cols-[1.25fr_1fr] ${flip ? "lg:[&>*:first-child]:order-2 lg:grid-cols-[1fr_1.25fr]" : ""}`}>
-          <div className="bg-paper">
+        <div className={`grid ${flip ? "lg:grid-cols-[1fr_1.5fr]" : "lg:grid-cols-[1.5fr_1fr]"}`}>
+          <div className={`flex items-center ${flip ? "lg:order-2" : ""}`} style={{ background: work.imageBg }}>
             <Image
               src={work.image}
               alt={work.imageAlt}
-              width={1600}
-              height={1000}
-              sizes="(min-width: 1024px) 680px, 100vw"
-              className="h-full max-h-[420px] w-full object-cover object-left-top lg:max-h-none"
+              width={work.imageSize.width}
+              height={work.imageSize.height}
+              sizes="(min-width: 1024px) 660px, 100vw"
+              className="h-auto w-full"
             />
           </div>
 
-          <div className="flex flex-col justify-center border-t border-[var(--line)] p-6 sm:p-9 lg:border-t-0 lg:border-l">
+          <div className={`flex flex-col justify-center border-t border-[var(--line)] p-6 sm:p-9 lg:border-t-0 lg:border-[var(--line)] ${flip ? "lg:border-r" : "lg:border-l"}`}>
             <h3 className="font-display text-3xl font-semibold text-black dark:text-white">{work.title}</h3>
             <p className="mt-1 text-dim">{work.tagline}</p>
             <p className="mt-1 text-xs text-muted">{work.status}</p>

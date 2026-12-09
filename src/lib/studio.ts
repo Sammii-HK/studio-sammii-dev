@@ -370,7 +370,7 @@ export const topicGuidance: Record<TopicValue, { heading: string; placeholder: s
   contract: {
     heading: "Contract or permanent role",
     placeholder: "Role, team, start date, length, day rate or salary band, and IR35 status if known.",
-    include: "Start date, length, day rate or band, IR35 status and how many office days.",
+    include: "Start date, length, day rate or band, IR35 status and whether the role is remote.",
     budgets: ["Under £1,000", "£1,000 to £3,000", "£3,000 or more"],
   },
   "app-review": {

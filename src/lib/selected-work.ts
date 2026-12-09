@@ -12,6 +12,10 @@ export type FeaturedWork = {
   status: string;
   image: string;
   imageAlt: string;
+  /** Pixel size of the screenshot, so it renders whole at its own proportions, never cropped. */
+  imageSize: { width: number; height: number };
+  /** Matches the screenshot's own edge colour, so any spare height reads as part of the image. */
+  imageBg: string;
   /** One short paragraph: what I delivered and why it matters. */
   summary: string;
   /** One or two concrete points. */
@@ -27,6 +31,8 @@ export const featuredWork: FeaturedWork[] = [
     status: "Live",
     image: "/images/web/lunary.webp",
     imageAlt: "Lunary's birth chart page with a chart wheel",
+    imageSize: { width: 960, height: 600 },
+    imageBg: "#f6f2fd",
     summary:
       "I designed the product and its interface, built it end to end, and run it: billing, support and content. It shows what it looks like when one person owns a product well past launch.",
     proof: [
@@ -42,6 +48,8 @@ export const featuredWork: FeaturedWork[] = [
     status: "Create and the Design demo are live; the developer tooling is in private beta",
     image: "/images/web/saer.webp",
     imageAlt: "Saer Design showing a checkout screen at three linked viewport widths, with layers on the left",
+    imageSize: { width: 1600, height: 1000 },
+    imageBg: "#1c1a26",
     summary:
       "I designed and built the whole thing: a scanner that reads the colour, type and spacing a codebase really uses, a read-only MCP server so coding agents build with that system, and a canvas to design against it. It keeps a team's design system and its code telling the same story.",
     proof: [
@@ -57,6 +65,8 @@ export const featuredWork: FeaturedWork[] = [
     status: "Live, MIT licensed",
     image: "/images/web/prism.webp",
     imageAlt: "Prism's home page with a working notification settings panel",
+    imageSize: { width: 960, height: 600 },
+    imageBg: "#080808",
     summary:
       "I designed and built every component, the motion, the documentation site and the publishing pipeline. It is interaction craft that is practical: components a team can drop in without adding a dependency.",
     proof: [

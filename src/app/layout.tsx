@@ -71,7 +71,7 @@ export default function RootLayout({
                 areaServed: "Worldwide",
                 address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
                 founder: { "@type": "Person", name: "Sammii Kellow", url: "https://sammii.dev" },
-                sameAs: ["https://www.linkedin.com/in/sammii", "https://github.com/Sammii-HK", "https://x.com/technicalyblond", "https://sammii.dev"],
+                sameAs: ["https://www.linkedin.com/in/sammii", "https://github.com/Sammii-HK", "https://sammii.dev"],
               },
               { "@type": "WebSite", "@id": `${siteContent.meta.url}/#website`, url: siteContent.meta.url, name: "Studio Sammii", publisher: { "@id": `${siteContent.meta.url}/#studio` } },
             ],

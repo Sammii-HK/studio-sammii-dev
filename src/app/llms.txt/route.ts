@@ -11,7 +11,7 @@ export function GET() {
 
 > ${siteContent.meta.description}
 
-Studio Sammii is a founder-led studio run by Sammii Kellow in London. It works remotely with clients worldwide or on site. Contact: ${siteContent.contact.email}. Enquiries are answered within one working day.
+Studio Sammii is a founder-led studio run by Sammii Kellow in London. It works remotely with clients and agencies worldwide. Contact: ${siteContent.contact.email}. Enquiries are answered within one working day.
 
 ## Ways to work together
 - [Website packages](${base}/websites): fixed scope and stated price ranges, in GBP excluding VAT. ${websitePackages.map((p) => `${p.name} ${p.price}`).join("; ")}.
