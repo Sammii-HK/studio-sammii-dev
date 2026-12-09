@@ -130,7 +130,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             )}
             {study.delivery && (
               <div>
-                <h2 className="text-2xl font-semibold mb-4 dark:text-white">Verified delivery</h2>
+                <h2 className="text-2xl font-semibold mb-4 dark:text-white">What shipped</h2>
                 <ul className="space-y-3">
                   {study.delivery.map((item) => (
                     <li key={item} className="text-neutral-600 dark:text-neutral-400 leading-relaxed flex items-start">

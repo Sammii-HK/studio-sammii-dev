@@ -51,7 +51,7 @@ export default function FeaturedProject({ work, index = 0 }: { work: FeaturedWor
             </div>
 
             <div className="mt-5">
-              <p className={label}>Verified</p>
+              <p className={label}>What shipped</p>
               <ul className="space-y-1.5">
                 {work.delivered.map((d) => (
                   <li key={d} className="flex items-start text-sm leading-relaxed text-muted">
