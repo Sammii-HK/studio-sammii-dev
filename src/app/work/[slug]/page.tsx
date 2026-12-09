@@ -141,12 +141,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </ul>
               </div>
             )}
-            {study.maturity && (
-              <div>
-                <h2 className="text-2xl font-semibold mb-4 dark:text-white">Maturity and availability</h2>
-                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{study.maturity}</p>
-              </div>
-            )}
             <div>
               <h2 className="text-2xl font-semibold mb-4 dark:text-white">What it shows</h2>
               <ul className="space-y-3">
