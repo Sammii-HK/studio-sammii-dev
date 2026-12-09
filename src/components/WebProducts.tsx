@@ -87,7 +87,7 @@ function WebProductCards({ products }: { products: WebProduct[] }) {
             />
             <div className="flex flex-1 flex-col p-6">
               <h3 className="text-lg font-semibold text-black dark:text-white">{product.title}</h3>
-              <p className="text-xs text-dim">{product.kind}</p>
+              <p className="text-xs text-dim">{product.category ? `${product.category} · ${product.kind}` : product.kind}</p>
               <p className="mt-3 mb-5 flex-1 text-sm leading-relaxed text-muted">{product.oneLiner}</p>
               <Links product={product} />
             </div>

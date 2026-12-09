@@ -2,6 +2,8 @@ export type WebProduct = {
   slug: string;
   title: string;
   kind: string;
+  /** What it is, in one or two words, so each item is classified accurately. */
+  category?: "Developer tool" | "Creative work";
   oneLiner: string;
   image: string;
   imageAlt: string;
@@ -40,6 +42,7 @@ export const webProducts: WebProduct[] = [
   },
   {
     slug: "design",
+    category: "Creative work",
     title: "design.sammii",
     kind: "Coded art, components and interactions",
     oneLiner: "Things to grab, peel, pull and play with, live in the browser, with MIT licensed code to copy.",
@@ -59,6 +62,7 @@ export const webProducts: WebProduct[] = [
   },
   {
     slug: "gamut",
+    category: "Developer tool",
     title: "Gamut",
     kind: "OKLCH theme builder",
     oneLiner: "Shape a palette, check contrast, preview it on components and export CSS, Tailwind or JSON tokens.",
@@ -68,6 +72,7 @@ export const webProducts: WebProduct[] = [
   },
   {
     slug: "type-lab",
+    category: "Developer tool",
     title: "Type Lab",
     kind: "Typography tool",
     oneLiner: "Browse Google Fonts, pair heading, body and mono faces, set a fluid scale and export the tokens.",
@@ -77,8 +82,9 @@ export const webProducts: WebProduct[] = [
   },
   {
     slug: "orbit",
+    category: "Creative work",
     title: "Orbit",
-    kind: "AI content pipeline, walked through",
+    kind: "Interactive walkthrough of an AI content pipeline",
     oneLiner: "How research, drafting and review connect in the pipeline behind my content, explored stage by stage.",
     image: "/images/web/orbit.webp",
     imageAlt: "Orbit's walkthrough page listing the stages of a content pipeline",

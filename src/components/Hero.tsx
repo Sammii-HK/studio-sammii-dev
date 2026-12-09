@@ -76,7 +76,7 @@ export default function Hero() {
                 <div className="flex items-start gap-3">
                   <dt className="sr-only">Location</dt>
                   <MapPin aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-dim" />
-                  <dd className="text-neutral-800 dark:text-neutral-200">London. Remote or on site.</dd>
+                  <dd className="text-neutral-800 dark:text-neutral-200">Working remotely with clients and agencies.</dd>
                 </div>
                 <div className="flex items-start gap-3">
                   <dt className="sr-only">Response time</dt>

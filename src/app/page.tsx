@@ -7,7 +7,7 @@ import Section from "@/components/Section";
 import ServiceCard from "@/components/ServiceCard";
 import Button from "@/components/Button";
 import FeaturedProject from "@/components/FeaturedProject";
-import { featuredWork, experimentSlugs } from "@/lib/selected-work";
+import { featuredWork } from "@/lib/selected-work";
 import { webProducts } from "@/lib/web-products";
 import { AnimatedBorder } from "@/prism/components/animated-border";
 import { siteContent } from "@/lib/content";
@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 const TRUST_ICONS = [CalendarCheck, MapPin, FileText];
-const experiments = experimentSlugs.map((slug) => webProducts.find((p) => p.slug === slug)!);
+const more = ["design", "gamut", "type-lab", "orbit"].map((slug) => webProducts.find((p) => p.slug === slug)!);
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Home() {
@@ -49,10 +49,7 @@ export default function Home() {
           <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow mb-3">Selected work</p>
-              <h2 className="mb-4 text-4xl font-semibold text-black dark:text-white">Designed, built, shipped, run.</h2>
-              <p className="max-w-2xl text-lg text-muted">
-                Three projects I own end to end, each with what I did, what I decided and what is live.
-              </p>
+              <h2 className="text-4xl font-semibold text-black dark:text-white">Products I design, build and run.</h2>
             </div>
             <Link
               href="/work"
@@ -94,27 +91,27 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Founder products: small on purpose. The full catalogue, experiments and iPhone apps are on the Work page. */}
+      {/* Founder products: small on purpose. Everything else, experiments and iPhone apps are on the Work page. */}
       <Section reveal={false} className="border-y border-[var(--line)] bg-paper">
         <Container>
           <div data-reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow mb-3">Founder products</p>
-              <h2 className="text-3xl font-semibold text-black dark:text-white">Tools and experiments I run myself.</h2>
+              <p className="eyebrow mb-3">More work</p>
+              <h2 className="text-3xl font-semibold text-black dark:text-white">Tools and creative work.</h2>
             </div>
             <Link href="/work" className="group inline-flex items-center gap-1.5 text-sm font-medium text-black hover:text-ink-accent dark:text-white">
-              The full catalogue
+              Everything else
               <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
           <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
-            {experiments.map((p) => (
+            {more.map((p) => (
               <li key={p.slug} className="border-t border-[var(--line)] pt-4">
                 <a href={p.links[0].href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 font-medium text-black dark:text-white">
                   {p.title}
                   <ArrowUpRight aria-hidden="true" size={14} className="text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
-                <p className="text-xs text-dim">{p.kind}</p>
+                <p className="text-xs text-dim">{p.category} · {p.kind}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{p.oneLiner}</p>
               </li>
             ))}

@@ -16,7 +16,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Where is the studio based and who can it work with?",
-    a: "The studio is based in London and works remotely with clients anywhere, or on site where that suits the project.",
+    a: "The studio is based in London and works remotely with clients and agencies anywhere.",
   },
   {
     q: "How do I start a project?",

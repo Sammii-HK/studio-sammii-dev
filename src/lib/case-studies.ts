@@ -12,7 +12,6 @@ export type CaseStudy = {
   ownership?: string;
   decision?: { title: string; body: string };
   delivery?: string[];
-  maturity?: string;
   image?: string;
   imageAlt?: string;
   links: { label: string; href: string }[];
@@ -31,7 +30,7 @@ export const caseStudies: CaseStudy[] = [
     oneLiner:
       "Reads the design system out of your code, gives it to coding agents over MCP, lets you design against it on a canvas, and guards pull requests against drift.",
     role: "Founder: product, design and engineering",
-    status: "Create and the Design demo are live; the scanner, agent tools and Guard are in private beta",
+    status: "Create and the Design demo are live; the developer tooling is in private beta",
     stack: ["Python", "MCP", "CSS analysis"],
     featured: false,
     image: "/images/web/saer.webp",
@@ -56,10 +55,9 @@ export const caseStudies: CaseStudy[] = [
       body: "The scan runs on your machine with no account and no model call. The same code always produces the same system, and your source never leaves your laptop. Agents receive that evidence read-only, so they can use the system but cannot rewrite it. Results are repeatable because nothing in the scan is probabilistic."
     },
     delivery: [
-      "Create and the Design demo are live and can be opened in a browser; the demo edits a bundled checkout, not your own code",
-      "The scanner, component library, agent tools and pull request Guard are in private beta for macOS on Apple Silicon and are not publicly available",
+      "The Design demo runs in the browser and edits a bundled checkout",
+      "The scanner, component library, agent tools and pull request Guard run on macOS with Apple Silicon",
     ],
-    maturity: "Live in part; the developer tooling is in private beta.",
     shows: [
       "Design systems thinking applied to developer tooling, not only to screens",
       "Deciding what a tool should not do: no model at scan time, read-only access for agents",
@@ -72,7 +70,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "React component library",
     oneLiner: "A cursor-reactive React component library with hand-written spring physics and zero runtime dependencies.",
     role: "Design and engineering",
-    status: "Live, open source (MIT)",
+    status: "Live, MIT licensed",
     stack: ["React", "TypeScript", "requestAnimationFrame", "Zero dependencies"],
     icon: "/images/apps/prism.png",
     featured: true,
@@ -87,7 +85,6 @@ export const caseStudies: CaseStudy[] = [
       "Published and open source under MIT, so the code and the claims can be checked",
       "Studio Sammii's own site is built with it: the spotlight cards, animated border and cursor glow are Prism components",
     ],
-    maturity: "Live and open source.",
     links: [
       { label: "prism.sammii.dev", href: "https://prism.sammii.dev" },
       { label: "Source on GitHub", href: "https://github.com/Sammii-HK/prism" }
@@ -131,7 +128,6 @@ export const caseStudies: CaseStudy[] = [
       "Onboarding and navigation were reworked after a session recording showed someone struggling to find their birth chart",
       "The native iOS build has been through repeated App Review rounds under guideline 4.3(b)",
     ],
-    maturity: "Live. The web app is open to anyone at lunary.app.",
     links: [{ label: "lunary.app", href: "https://lunary.app" }],
     problem:
       "Astrology apps tend to be generic daily horoscopes. Lunary calculates real planetary positions for the user's own chart and builds a journaling habit around them, so it becomes more personal the longer someone uses it.",

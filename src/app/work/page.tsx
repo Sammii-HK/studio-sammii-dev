@@ -3,26 +3,26 @@ import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import FeaturedProject from "@/components/FeaturedProject";
 import { WebProductGrid } from "@/components/WebProducts";
 import { caseStudies } from "@/lib/case-studies";
-import { featuredWork, experimentSlugs } from "@/lib/selected-work";
 import { webProducts } from "@/lib/web-products";
 
 export const metadata = {
   title: "Work | Studio Sammii",
   description:
-    "Selected work and the wider catalogue: Lunary, Saer and Prism in depth, shipped iPhone apps, an operations stack and experiments, designed and built by Sammii Kellow.",
+    "Products, apps, developer tools and creative work designed and built by Sammii Kellow: Lunary, Saer, Prism, shipped iPhone apps and an automated operations system.",
   alternates: { canonical: "/work" },
 };
 
+const PRODUCTS = ["lunary", "saer", "prism"];
 const APPS = ["iprep", "strata", "crystal-index", "ceres", "postready"];
-const OPERATIONS = ["content-ops-fleet"];
+const SYSTEMS = ["content-ops-fleet"];
+
+const pick = (slugs: string[]) => slugs.map((slug) => caseStudies.find((c) => c.slug === slug)!);
 
 export default function WorkPage() {
-  const apps = APPS.map((slug) => caseStudies.find((c) => c.slug === slug)!);
-  const ops = OPERATIONS.map((slug) => caseStudies.find((c) => c.slug === slug)!);
-  const experiments = experimentSlugs.map((slug) => webProducts.find((p) => p.slug === slug)!);
+  const tools = webProducts.filter((p) => p.category === "Developer tool");
+  const creative = webProducts.filter((p) => p.category === "Creative work");
 
   return (
     <>
@@ -31,8 +31,8 @@ export default function WorkPage() {
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold tracking-tight mb-6 dark:text-white">Work</h1>
             <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Three projects in depth, then everything else, sorted by what it is: apps and systems I run, and
-              experiments. All of it is my own work, designed and built by me.
+              Products, apps, developer tools and creative work, all designed and built by me. Open a case study for the
+              detail behind each.
             </p>
           </div>
         </Container>
@@ -40,10 +40,10 @@ export default function WorkPage() {
 
       <Section reveal={false}>
         <Container>
-          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Selected work</h2>
-          <div className="grid gap-8">
-            {featuredWork.map((work, i) => (
-              <FeaturedProject key={work.slug} work={work} index={i} />
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Products</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pick(PRODUCTS).map((study, i) => (
+              <CaseStudyCard key={study.slug} study={study} index={i % 3} />
             ))}
           </div>
         </Container>
@@ -51,12 +51,9 @@ export default function WorkPage() {
 
       <Section reveal={false} className="border-t border-[var(--line)] bg-paper">
         <Container>
-          <h2 data-reveal className="mb-3 text-3xl font-semibold text-black dark:text-white">Apps and systems I run</h2>
-          <p className="mb-8 max-w-2xl text-muted">
-            iPhone apps I designed and built, and the automated system behind my products. Release status is shown on each.
-          </p>
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">iPhone apps and systems</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[...apps, ...ops].map((study, i) => (
+            {[...pick(APPS), ...pick(SYSTEMS)].map((study, i) => (
               <CaseStudyCard key={study.slug} study={study} index={i % 3} />
             ))}
           </div>
@@ -65,11 +62,15 @@ export default function WorkPage() {
 
       <Section reveal={false} className="border-t border-[var(--line)]">
         <Container>
-          <h2 data-reveal className="mb-3 text-3xl font-semibold text-black dark:text-white">Experiments and tools</h2>
-          <p className="mb-8 max-w-2xl text-muted">
-            Smaller things I made to explore an idea. They are not client work, and they are here as evidence of range.
-          </p>
-          <WebProductGrid products={experiments} />
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Developer tools</h2>
+          <WebProductGrid products={tools} />
+        </Container>
+      </Section>
+
+      <Section reveal={false} className="border-t border-[var(--line)] bg-paper">
+        <Container>
+          <h2 data-reveal className="mb-8 text-3xl font-semibold text-black dark:text-white">Creative work</h2>
+          <WebProductGrid products={creative} />
         </Container>
       </Section>
 

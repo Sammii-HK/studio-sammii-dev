@@ -21,7 +21,7 @@ export const siteContent = {
   },
 
   availability: {
-    line: "Taking on new projects and contract work. London based, working remotely or on site.",
+    line: "Taking on new projects and contract work. London based, working remotely with clients and agencies.",
     rate: "£550 to £700 a day, depending on scope and IR35 status.",
   },
 
@@ -181,7 +181,7 @@ export const siteContent = {
 
   trust: [
     "Taking new projects now",
-    "London based. Remote or on site.",
+    "London based. Working remotely with clients and agencies.",
     "Clear terms. Weekly written updates."
   ],
 
