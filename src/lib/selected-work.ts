@@ -3,21 +3,15 @@
  * Order: a product I own and run, design-systems tooling, and open-source interaction craft.
  */
 
-import { mediaFor } from "./project-media";
+import { mediaFor, type ProjectShot } from "./project-media";
 
-export type FeaturedWork = {
+export type FeaturedWork = ProjectShot & {
   slug: string;
   title: string;
   /** One line: what it is. */
   tagline: string;
   /** Release status, stated once. */
   status: string;
-  image: string;
-  imageAlt: string;
-  /** Pixel size of the screenshot, so it renders whole at its own proportions, never cropped. */
-  imageSize: { width: number; height: number };
-  /** Matches the screenshot's own edge colour, so any spare height reads as part of the image. */
-  imageBg: string;
   /** One short paragraph: what I delivered and why it matters. */
   summary: string;
   /** One or two concrete points. */

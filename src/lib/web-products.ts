@@ -1,14 +1,12 @@
-import { mediaFor } from "./project-media";
+import { mediaFor, type ProjectShot } from "./project-media";
 
-export type WebProduct = {
+export type WebProduct = ProjectShot & {
   slug: string;
   title: string;
   kind: string;
   /** What it is, in one or two words, so each item is classified accurately. */
   category?: "Developer tool" | "Creative work";
   oneLiner: string;
-  image: string;
-  imageAlt: string;
   /** The first link is the one the whole card opens. */
   links: { label: string; href: string }[];
   caseStudy?: string;

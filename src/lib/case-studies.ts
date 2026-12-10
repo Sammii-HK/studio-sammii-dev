@@ -1,6 +1,6 @@
-import { mediaFor } from "./project-media";
+import { mediaFor, type ProjectMedia } from "./project-media";
 
-export type CaseStudy = {
+export type CaseStudy = ProjectMedia & {
   slug: string;
   title: string;
   kind: string;
@@ -8,14 +8,11 @@ export type CaseStudy = {
   role: string;
   status: string;
   stack: string[];
-  icon?: string;
   featured: boolean;
   /** Optional extras for the longer case studies. */
   ownership?: string;
   decision?: { title: string; body: string };
   delivery?: string[];
-  image?: string;
-  imageAlt?: string;
   links: { label: string; href: string }[];
   problem: string;
   whatIDid: string[];

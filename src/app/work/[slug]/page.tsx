@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
+import ThemedImage from "@/components/ThemedImage";
+import ThemeCompare from "@/components/ThemeCompare";
+import type { ProjectShot } from "@/lib/project-media";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 
 export function generateStaticParams() {
@@ -20,6 +23,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: study.oneLiner,
     alternates: { canonical: `/work/${study.slug}` },
   };
+}
+
+/** The hero screenshot: a labelled Light/Dark toggle where both captures exist, otherwise the single capture. */
+function HeroShot({ shot }: { shot: ProjectShot }) {
+  if (shot.imageDark) return <ThemeCompare shot={shot} label="Interactive demo" priority />;
+  return (
+    <ThemedImage
+      shot={shot}
+      priority
+      sizes="(min-width: 1024px) 1024px, 100vw"
+      className="mt-10 max-w-5xl overflow-hidden rounded-2xl border border-[var(--line)]"
+    />
+  );
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -83,17 +99,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             )}
           </div>
-          {study.image && (
-            <Image
-              src={study.image}
-              alt={study.imageAlt ?? ""}
-              width={1600}
-              height={1000}
-              priority
-              sizes="(min-width: 1024px) 1100px, 100vw"
-              className="mt-10 w-full max-w-5xl rounded-2xl border border-[var(--line)]"
+          {study.image && study.imageAlt && study.imageSize && study.imageBg && (
+            <HeroShot
+              shot={{
+                image: study.image,
+                imageDark: study.imageDark,
+                imageAlt: study.imageAlt,
+                imageSize: study.imageSize,
+                imageBg: study.imageBg,
+                imageBgDark: study.imageBgDark,
+              }}
             />
           )}
+          {study.gallery?.map((g) => (
+            <ThemeCompare key={g.label} shot={g} label={g.label} />
+          ))}
         </Container>
       </Section>
 
