@@ -31,6 +31,7 @@ export const caseStudies: CaseStudy[] = [
       "Reads the design system out of your code, gives it to coding agents over MCP, lets you design against it on a canvas, and guards pull requests against drift.",
     role: "Founder: product, design and engineering",
     status: "Create and the Design demo are live; the developer tooling is in private beta",
+    icon: "/images/apps/saer.png",
     stack: ["Python", "MCP", "CSS analysis"],
     featured: false,
     image: "/images/web/saer.webp",
