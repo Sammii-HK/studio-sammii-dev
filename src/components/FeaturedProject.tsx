@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ThemedImage from "./ThemedImage";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SpotlightCard } from "@/prism/primitives/spotlight-card";
@@ -14,16 +14,11 @@ export default function FeaturedProject({ work, index = 0 }: { work: FeaturedWor
     <article data-reveal className="scroll-mt-24">
       <SpotlightCard className="overflow-hidden rounded-3xl !border-[var(--line)] bg-raised">
         <div className={`grid ${flip ? "lg:grid-cols-[1fr_1.5fr]" : "lg:grid-cols-[1.5fr_1fr]"}`}>
-          <div className={`flex items-center ${flip ? "lg:order-2" : ""}`} style={{ background: work.imageBg }}>
-            <Image
-              src={work.image}
-              alt={work.imageAlt}
-              width={work.imageSize.width}
-              height={work.imageSize.height}
-              sizes="(min-width: 1024px) 660px, 100vw"
-              className="h-auto w-full"
-            />
-          </div>
+          <ThemedImage
+            shot={work}
+            sizes="(min-width: 1024px) 660px, 100vw"
+            className={flip ? "lg:order-2" : ""}
+          />
 
           <div className={`flex flex-col justify-center border-t border-[var(--line)] p-6 sm:p-9 lg:border-t-0 lg:border-[var(--line)] ${flip ? "lg:border-r" : "lg:border-l"}`}>
             <h3 className="font-display text-3xl font-semibold text-black dark:text-white">{work.title}</h3>

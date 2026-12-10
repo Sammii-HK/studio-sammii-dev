@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Fades elements marked `data-reveal` up into place as they scroll into view. One observer for the whole
@@ -12,6 +12,26 @@ import { useEffect } from "react";
  */
 export default function ScrollReveal() {
   const pathname = usePathname();
+  const fromHistory = useRef(false);
+
+  // The sticky header is the first element in the layout, so Next scrolls a new page to just below it instead of
+  // to the top. Start every forward navigation at the top, but leave anchors and back/forward restoration alone.
+  useEffect(() => {
+    const onPop = () => {
+      fromHistory.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    if (fromHistory.current) {
+      fromHistory.current = false;
+      return;
+    }
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])");
     if (!("IntersectionObserver" in window)) {

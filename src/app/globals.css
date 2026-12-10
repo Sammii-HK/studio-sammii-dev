@@ -239,3 +239,37 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Theme-paired product screenshots. Both captures are in the markup and CSS shows the one matching the active
+   Studio theme (the toggle, or the system preference), using the same rules as the colour variables above, so
+   there is no flash and no layout shift. A figure with no dark capture just shows its single image. */
+.themed-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--frame-light);
+}
+.themed-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 140, 0.22);
+  pointer-events: none;
+}
+.themed-frame .t-dark { display: none; }
+:root.dark .themed-frame { background: var(--frame-dark, var(--frame-light)); }
+:root.dark .themed-frame .t-light { display: none; }
+:root.dark .themed-frame .t-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .themed-frame { background: var(--frame-dark, var(--frame-light)); }
+  :root:not(.light) .themed-frame .t-light { display: none; }
+  :root:not(.light) .themed-frame .t-dark { display: block; }
+}
+/* A reader's explicit choice on a case study overrides the site theme for that figure only. */
+.themed-frame[data-force="light"] { background: var(--frame-light) !important; }
+.themed-frame[data-force="light"] .t-light { display: block !important; }
+.themed-frame[data-force="light"] .t-dark { display: none !important; }
+.themed-frame[data-force="dark"] { background: var(--frame-dark, var(--frame-light)) !important; }
+.themed-frame[data-force="dark"] .t-light { display: none !important; }
+.themed-frame[data-force="dark"] .t-dark { display: block !important; }
