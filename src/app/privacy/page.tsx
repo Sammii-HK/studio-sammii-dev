@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             
             <div className="prose prose-neutral max-w-none">
               <p className="text-lg text-neutral-600 mb-8">
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
 
               <h2 className="text-2xl font-semibold mt-8 mb-4">Information I collect</h2>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
               <h2 className="text-2xl font-semibold mt-8 mb-4">How I use your information</h2>
               <p className="text-neutral-600 mb-6">
                 I use the information you provide to respond to your inquiries and discuss potential projects. 
-                Your information is never shared with third parties or used for marketing purposes without your consent.
+                I do not sell your information or add you to marketing lists without your consent.
               </p>
 
               <h2 className="text-2xl font-semibold mt-8 mb-4">Data storage</h2>
@@ -43,6 +43,26 @@ export default function PrivacyPage() {
               <p className="text-neutral-600 mb-6">
                 This website may use privacy-focused analytics to understand how visitors use the site. 
                 No personal information is collected through analytics.
+              </p>
+
+              <h2 id="outreach" className="text-2xl font-semibold mt-8 mb-4">If I emailed you</h2>
+              <p className="text-neutral-600 mb-6">
+                I sometimes write to people at UK companies about Studio Sammii&apos;s design and build work. I only use an
+                address the company publishes, and each email says where I found it. I keep your name, work email, company,
+                role, website, what I sent and any reply. Lawful basis: my legitimate interest in offering relevant services
+                to other businesses. You can object at any time.
+              </p>
+              <p className="text-neutral-600 mb-6">
+                These records are held in Notion, email is sent through Bulko, and replies reach me through Cloudflare and
+                Google Gmail. All are based in or process data in the US. Bulko&apos;s content screening passes the subject
+                and text of a message to AI providers (Google, Anthropic, xAI and OpenAI), and its data processing terms
+                include the standard contractual clauses and the UK Addendum. My emails carry no open or click tracking.
+              </p>
+              <p className="text-neutral-600 mb-6">
+                To stop, reply &quot;stop&quot; or use the unsubscribe link. I then keep your address only on a do-not-contact
+                list, so that I do not write again. I review other outreach records at least yearly and delete those I no
+                longer need. You can ask to see, correct or delete yours at hello@sammii.dev, and you can complain to the ICO
+                (ico.org.uk).
               </p>
 
               <h2 className="text-2xl font-semibold mt-8 mb-4">Your rights</h2>
